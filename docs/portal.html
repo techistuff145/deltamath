@@ -1,0 +1,3577 @@
+<!doctype html>
+<html lang="en" class="h-full bg-slate-950 text-slate-100">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <script>window.__QX_STATIC_MODE__ = true;</script>
+  <title>DeltaMath</title>
+  <link rel="icon" id="dynamicFavicon" href="https://www.deltamath.com/favicon.ico">
+  <meta name="description" content="QuantumX Web Portal with Geometry Dash Webport, Unblocked Games, Movies, YouTube No-Cookie, and Roblox 1-Click Login.">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;700&family=Outfit:wght@600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <style>
+    .glass-nav {
+      background: rgba(15, 23, 42, 0.88);
+      backdrop-filter: blur(16px);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+    }
+    .game-badge {
+      font-size: 10px;
+      padding: 2px 6px;
+      border-radius: 6px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+    }
+    .font-slides-display {
+      font-family: 'Outfit', sans-serif;
+    }
+    .font-slides-body {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+    }
+    .font-slides-mono {
+      font-family: 'JetBrains Mono', monospace;
+      font-variant-numeric: tabular-nums;
+    }
+    .slide-stage-transition {
+      transition: opacity 160ms cubic-bezier(0.16, 1, 0.3, 1), transform 160ms cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .slide-stage-transition { transition: none; }
+    }
+  </style>
+</head>
+<body class="h-full flex flex-col font-sans antialiased overflow-hidden selection:bg-red-500 selection:text-white">
+
+  <!-- Top Unblocked Navigation Header -->
+  <header class="h-14 glass-nav flex items-center justify-between px-4 z-30 shrink-0">
+    <div class="flex items-center gap-4">
+      <div class="flex items-center gap-2.5 cursor-pointer" onclick="switchMainTab('games')">
+        <div class="w-8 h-8 rounded-xl bg-gradient-to-tr from-cyan-400 via-indigo-500 to-fuchsia-500 flex items-center justify-center font-black text-sm text-white shadow-lg shadow-cyan-500/25 tracking-wider">
+          QX
+        </div>
+        <div>
+          <span class="font-extrabold text-sm tracking-wider bg-gradient-to-r from-white via-cyan-200 to-indigo-300 bg-clip-text text-transparent">
+            QuantumX
+          </span>
+          <span class="text-[10px] bg-cyan-500/20 text-cyan-300 border border-cyan-500/30 px-1.5 py-0.5 rounded font-mono font-medium ml-1">PORTAL</span>
+        </div>
+      </div>
+      <a href="/" class="text-xs px-2.5 py-1 rounded-lg bg-indigo-600/20 hover:bg-indigo-600/30 text-indigo-300 border border-indigo-500/30 transition flex items-center gap-1.5 font-semibold">
+        <i class="fa-solid fa-graduation-cap"></i> DeltaMath
+      </a>
+
+      <!-- Main Navigation Tabs -->
+      <nav class="flex items-center gap-1 bg-slate-900/90 p-1 rounded-xl border border-slate-800 text-xs font-semibold overflow-x-auto max-w-[64vw] sm:max-w-none">
+        <button id="navGamesBtn" onclick="switchMainTab('games')" class="px-3 py-1.5 rounded-lg bg-amber-600 text-white transition flex items-center gap-1.5 whitespace-nowrap shrink-0">
+          <i class="fa-solid fa-gamepad"></i> Games
+        </button>
+        <button id="navMoviesBtn" onclick="switchMainTab('movies')" class="px-3 py-1.5 rounded-lg text-amber-300 hover:text-white transition flex items-center gap-1.5 font-bold whitespace-nowrap shrink-0">
+          <i class="fa-solid fa-film text-amber-400"></i> Movies
+        </button>
+        <button id="navRobloxBtn" onclick="switchMainTab('roblox')" class="px-3 py-1.5 rounded-lg text-slate-400 hover:text-white transition flex items-center gap-1.5 whitespace-nowrap shrink-0">
+          <i class="fa-solid fa-shield-halved text-rose-400"></i> Roblox
+        </button>
+        <button id="navSurfBtn" onclick="switchMainTab('surf')" class="px-3 py-1.5 rounded-lg text-slate-400 hover:text-white transition flex items-center gap-1.5 whitespace-nowrap shrink-0">
+          <i class="fa-solid fa-compass"></i> Surf Proxy
+        </button>
+        <button id="navCloakBtn" onclick="switchMainTab('cloak')" class="px-3 py-1.5 rounded-lg text-slate-400 hover:text-white transition flex items-center gap-1.5 whitespace-nowrap shrink-0">
+          <i class="fa-solid fa-mask"></i> Cloaking
+        </button>
+      </nav>
+    </div>
+
+    <!-- Right Controls: Panic Key & User State -->
+    <div class="flex items-center gap-2.5">
+      <button id="ownerHeaderBtn" onclick="switchMainTab('owner')" title="Owner Sign In" class="text-xs bg-slate-800/90 hover:bg-slate-700 text-amber-300 hover:text-white px-2.5 py-1.5 rounded-lg border border-amber-500/40 transition flex items-center gap-1.5 font-semibold whitespace-nowrap shrink-0">
+        <i id="ownerHeaderIcon" class="fa-solid fa-lock text-amber-400"></i>
+        <span id="ownerHeaderText">Owner Sign In</span>
+      </button>
+
+      <button onclick="launchAboutBlank()" title="Open in about:blank (hides from extensions)" class="hidden sm:flex text-xs bg-slate-800/80 hover:bg-slate-700 text-slate-300 hover:text-white px-2.5 py-1.5 rounded-lg border border-slate-700 transition items-center gap-1 whitespace-nowrap shrink-0">
+        <i class="fa-solid fa-ghost text-amber-400"></i>
+        <span>about:blank</span>
+      </button>
+
+      <button onclick="panicRedirect()" title="Panic Button (Press Escape)" class="text-xs bg-rose-600/20 hover:bg-rose-600 text-rose-300 hover:text-white px-3 py-1.5 rounded-lg border border-rose-500/30 transition flex items-center gap-1.5 font-bold whitespace-nowrap shrink-0">
+        <i class="fa-solid fa-triangle-exclamation"></i>
+        <span class="hidden sm:inline">Panic (Esc)</span>
+      </button>
+
+      <div id="userBar" class="hidden items-center gap-2">
+        <div class="flex items-center gap-2 bg-slate-800/80 px-2.5 py-1 rounded-full border border-slate-700">
+          <img id="userAvatar" src="" class="w-5 h-5 rounded-full bg-slate-700" alt="Avatar">
+          <span id="userName" class="text-xs font-semibold text-slate-200">User</span>
+          <div class="flex items-center gap-1 text-amber-400 font-bold text-xs pl-1.5 border-l border-slate-700">
+            <i class="fa-solid fa-coins text-[10px]"></i>
+            <span id="userRobux">0</span>
+          </div>
+        </div>
+        <button onclick="logout()" class="text-xs bg-slate-800 hover:bg-slate-700 text-slate-400 hover:text-white px-2 py-1 rounded-md border border-slate-700 transition">
+          Log Out
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Viewport -->
+  <main class="flex-1 relative flex flex-col overflow-hidden">
+
+    <!-- Owner Portal Announcement Bar (rendered with textContent only) -->
+    <div id="portalAnnouncementBar" class="hidden bg-amber-950/70 border-b border-amber-500/30 px-4 py-2 text-xs text-amber-200 flex items-center justify-center gap-2 shrink-0">
+      <i class="fa-solid fa-bullhorn text-amber-400 shrink-0"></i>
+      <span id="portalAnnouncementText" class="font-medium truncate"></span>
+    </div>
+
+    <!-- TAB 1: GN MATH GAMES CATALOG -->
+    <div id="viewGames" class="flex-1 overflow-y-auto p-4 sm:p-6">
+      <div class="max-w-6xl mx-auto space-y-6">
+
+        <!-- FEATURED BANNER: MOVIES CAROUSEL & SLIDES (TUBI · DISNEY+ · HULU) -->
+        <div class="w-full bg-gradient-to-r from-amber-950/60 via-slate-900 to-sky-950/70 border border-amber-500/40 rounded-3xl p-6 shadow-2xl relative overflow-hidden">
+          <div class="flex flex-col md:flex-row items-center justify-between gap-6 relative z-10">
+            <div class="flex items-center gap-5">
+              <div class="w-16 h-16 sm:w-20 sm:h-20 rounded-2xl bg-gradient-to-br from-amber-500 via-orange-500 to-sky-600 flex items-center justify-center text-3xl text-white shadow-xl shrink-0">
+                <i class="fa-solid fa-film"></i>
+              </div>
+              <div>
+                <div class="text-xs text-amber-300 font-semibold mb-1">
+                  Tubi · Disney+ · Hulu
+                </div>
+                <h3 class="text-xl sm:text-2xl font-black text-white">
+                  Movies Slides &amp; Poster Carousels
+                </h3>
+                <p class="text-xs sm:text-sm text-slate-300 max-w-xl mt-1">
+                  Browse featured movie posters, descriptions, inline official trailers, and streaming slides across Tubi (free), Disney+, and Hulu.
+                </p>
+              </div>
+            </div>
+            <div class="flex flex-wrap items-center gap-2.5 w-full md:w-auto">
+              <button type="button" onclick="switchMainTab('movies')" class="flex-1 md:flex-none px-5 py-3 bg-amber-500 hover:bg-amber-400 active:scale-95 text-slate-950 font-black text-sm rounded-xl shadow-xl transition flex items-center justify-center gap-2 whitespace-nowrap">
+                <i class="fa-solid fa-play"></i> Open Movies
+              </button>
+              <button type="button" onclick="switchMainTab('movies'); setMovieDeck('tubi');" class="px-3.5 py-3 bg-slate-800 hover:bg-slate-700 text-amber-300 text-xs font-bold rounded-xl border border-slate-700 transition whitespace-nowrap">
+                Tubi Free
+              </button>
+              <button type="button" onclick="switchMainTab('movies'); setMovieDeck('disney');" class="px-3.5 py-3 bg-slate-800 hover:bg-slate-700 text-sky-300 text-xs font-bold rounded-xl border border-slate-700 transition whitespace-nowrap">
+                Disney+
+              </button>
+              <button type="button" onclick="switchMainTab('movies'); setMovieDeck('hulu');" class="px-3.5 py-3 bg-slate-800 hover:bg-slate-700 text-emerald-300 text-xs font-bold rounded-xl border border-slate-700 transition whitespace-nowrap">
+                Hulu
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- SEARCH & CATEGORY FILTER BAR -->
+        <div class="flex flex-col sm:flex-row items-center gap-3">
+          <div class="relative flex-1 w-full">
+            <i class="fa-solid fa-magnifying-glass absolute left-3.5 top-3.5 text-slate-400 text-sm"></i>
+            <input type="text" id="gameSearchInput" oninput="filterGames()" onkeydown="if(event.key==='Enter') flushGameSearchLog()" onblur="flushGameSearchLog()" placeholder="Search all 850+ games (GTA, Geometry Dash, OvO, Retro Bowl, FNAF)..." class="w-full bg-slate-900 border border-slate-800 rounded-xl py-2.5 pl-10 pr-4 text-sm text-white placeholder-slate-500 focus:outline-none focus:border-amber-500 transition">
+          </div>
+          <div class="flex items-center gap-1.5 overflow-x-auto w-full sm:w-auto pb-1 sm:pb-0 text-xs font-semibold">
+            <button onclick="setCategoryFilter('all', this)" class="cat-pill px-3 py-2 rounded-xl bg-amber-600 text-white transition whitespace-nowrap">All (<span id="totalGameCount">...</span>)</button>
+            <button onclick="setCategoryFilter('gta', this)" class="cat-pill px-3 py-2 rounded-xl bg-slate-900 border border-slate-800 text-slate-400 hover:text-white transition whitespace-nowrap">GTA Series (10)</button>
+            <button onclick="setCategoryFilter('gd', this)" class="cat-pill px-3 py-2 rounded-xl bg-slate-900 border border-slate-800 text-slate-400 hover:text-white transition whitespace-nowrap">Geometry Dash</button>
+            <button onclick="setCategoryFilter('featured', this)" class="cat-pill px-3 py-2 rounded-xl bg-slate-900 border border-slate-800 text-slate-400 hover:text-white transition whitespace-nowrap">Popular</button>
+            <button onclick="setCategoryFilter('port', this)" class="cat-pill px-3 py-2 rounded-xl bg-slate-900 border border-slate-800 text-slate-400 hover:text-white transition whitespace-nowrap">Ports</button>
+            <button onclick="setCategoryFilter('emulator', this)" class="cat-pill px-3 py-2 rounded-xl bg-slate-900 border border-slate-800 text-slate-400 hover:text-white transition whitespace-nowrap">Emulators</button>
+            <button onclick="setCategoryFilter('flash', this)" class="cat-pill px-3 py-2 rounded-xl bg-slate-900 border border-slate-800 text-slate-400 hover:text-white transition whitespace-nowrap">Flash</button>
+          </div>
+        </div>
+
+        <!-- GN MATH GAMES GRID -->
+        <div id="gamesGrid" class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 gap-3.5">
+          <!-- Populated by JavaScript with full GN Math catalog -->
+        </div>
+
+        <div id="loadMoreWrap" class="hidden flex justify-center pt-2 pb-6">
+          <button onclick="showMoreGames()" class="px-6 py-2.5 bg-slate-800 hover:bg-slate-700 text-slate-200 text-xs font-bold rounded-xl border border-slate-700 transition">
+            Show More Games (<span id="remainingGamesCount">0</span> remaining)
+          </button>
+        </div>
+
+      </div>
+    </div>
+
+    <!-- TAB 1B: STREAMING & MOVIES SLIDES (TUBI · DISNEY+ · HULU) -->
+    <div id="viewMovies" class="hidden flex-1 overflow-y-auto bg-slate-950 font-slides-body">
+      <!-- Streaming Tabs & Presenter Toolbar -->
+      <div class="sticky top-0 z-20 border-b border-slate-800/90 bg-slate-900/95 backdrop-blur px-4 py-2.5 flex flex-wrap items-center justify-between gap-3">
+        <div class="flex flex-wrap items-center gap-2.5">
+          <div role="tablist" aria-label="Streaming Platforms" class="flex items-center gap-1 bg-slate-950 p-1 rounded-lg border border-slate-800 text-xs font-medium">
+            <button role="tab" id="deckBtnAll" onclick="setMovieDeck('all')" class="px-3 py-1.5 rounded-md bg-amber-600 text-white transition whitespace-nowrap shrink-0">All Streaming (21)</button>
+            <button role="tab" id="deckBtnTubi" onclick="setMovieDeck('tubi')" class="px-3 py-1.5 rounded-md text-slate-400 hover:text-white transition whitespace-nowrap shrink-0">Tubi (7)</button>
+            <button role="tab" id="deckBtnDisney" onclick="setMovieDeck('disney')" class="px-3 py-1.5 rounded-md text-slate-400 hover:text-white transition whitespace-nowrap shrink-0">Disney+ (7)</button>
+            <button role="tab" id="deckBtnHulu" onclick="setMovieDeck('hulu')" class="px-3 py-1.5 rounded-md text-slate-400 hover:text-white transition whitespace-nowrap shrink-0">Hulu (7)</button>
+          </div>
+          <div class="relative">
+            <i class="fa-solid fa-magnifying-glass absolute left-3 top-2.5 text-slate-500 text-xs"></i>
+            <input type="text" id="movieSlideSearch" oninput="filterMovieSlides()" onkeydown="if(event.key==='Enter') flushMovieSearchLog()" onblur="flushMovieSearchLog()" placeholder="Filter movies..." class="w-44 sm:w-56 bg-slate-950 border border-slate-800 rounded-lg py-1.5 pl-8 pr-3 text-xs text-slate-100 placeholder-slate-500 focus:outline-none focus:border-amber-500">
+          </div>
+        </div>
+
+        <div class="flex items-center gap-2">
+          <div class="flex items-center gap-1 bg-slate-950 border border-slate-800 rounded-lg p-1">
+            <button type="button" onclick="prevMovieSlide()" title="Previous Slide (Left Arrow)" class="w-8 h-8 rounded-md hover:bg-slate-800 text-slate-300 hover:text-white flex items-center justify-center text-xs transition focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-amber-500">
+              <i class="fa-solid fa-chevron-left"></i>
+            </button>
+            <span id="movieSlideCounter" class="font-slides-mono text-xs text-slate-200 px-2.5 whitespace-nowrap">Slide 1 / 18</span>
+            <button type="button" onclick="nextMovieSlide()" title="Next Slide (Right Arrow)" class="w-8 h-8 rounded-md hover:bg-slate-800 text-slate-300 hover:text-white flex items-center justify-center text-xs transition focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-amber-500">
+              <i class="fa-solid fa-chevron-right"></i>
+            </button>
+          </div>
+
+          <button type="button" id="movieGridToggleBtn" onclick="toggleMovieGridMode()" class="px-3 py-2 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-200 text-xs font-medium border border-slate-700 transition flex items-center gap-1.5 whitespace-nowrap shrink-0">
+            <i class="fa-solid fa-table-cells"></i>
+            <span id="movieGridToggleLabel">Slide Sorter</span>
+          </button>
+
+          <button type="button" id="movieAutoplayBtn" onclick="toggleMovieAutoplay()" class="px-3 py-2 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-200 text-xs font-medium border border-slate-700 transition flex items-center gap-1.5 whitespace-nowrap shrink-0">
+            <i id="movieAutoplayIcon" class="fa-solid fa-clock"></i>
+            <span id="movieAutoplayLabel">Auto-Advance</span>
+          </button>
+
+          <button type="button" onclick="presentMovieSlidesFullscreen()" class="px-4 py-2 rounded-lg bg-amber-600 hover:bg-amber-500 text-white text-xs font-semibold transition flex items-center gap-1.5 whitespace-nowrap shrink-0 shadow-sm">
+            <i class="fa-solid fa-expand"></i>
+            <span>Present</span>
+          </button>
+        </div>
+      </div>
+
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 py-6 space-y-8">
+        <!-- FEATURED MOVIE POSTER CAROUSEL / SLIDESHOW FOR ACTIVE STREAMING TAB -->
+        <section id="featuredPosterCarouselSection" aria-label="Featured Movie Poster Slideshow" onmouseenter="setCarouselHovered(true)" onmouseleave="setCarouselHovered(false)" class="rounded-2xl border border-slate-800 bg-slate-900/70 overflow-hidden shadow-xl">
+          <div class="px-5 py-3.5 border-b border-slate-800/90 flex flex-wrap items-center justify-between gap-3">
+            <div class="flex items-center gap-2.5 text-sm">
+              <h2 id="carouselPlatformHeading" class="font-slides-display font-bold text-white tracking-tight">Featured on All Streaming</h2>
+              <span aria-hidden="true" class="text-slate-600">·</span>
+              <span id="carouselPlatformSub" class="text-xs text-slate-400">Poster &amp; Description Slideshow</span>
+            </div>
+            <div class="flex items-center gap-2">
+              <span id="carouselCounterText" class="font-slides-mono text-xs text-slate-400 mr-1">01 / 18</span>
+              <button type="button" id="carouselAutoBtn" onclick="toggleCarouselAuto()" class="px-3 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-200 text-xs font-medium border border-slate-700 transition flex items-center gap-1.5 whitespace-nowrap shrink-0">
+                <i id="carouselAutoIcon" class="fa-solid fa-pause text-[10px]"></i>
+                <span id="carouselAutoLabel">Slideshow On</span>
+              </button>
+              <button type="button" onclick="prevCarouselSlide()" aria-label="Previous Featured Movie" class="w-8 h-8 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-200 border border-slate-700 flex items-center justify-center text-xs transition focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-amber-500">
+                <i class="fa-solid fa-chevron-left"></i>
+              </button>
+              <button type="button" onclick="nextCarouselSlide()" aria-label="Next Featured Movie" class="w-8 h-8 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-200 border border-slate-700 flex items-center justify-center text-xs transition focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-amber-500">
+                <i class="fa-solid fa-chevron-right"></i>
+              </button>
+            </div>
+          </div>
+
+          <!-- Horizontal Sliding Carousel Viewport -->
+          <div class="relative overflow-hidden">
+            <div id="featuredCarouselTrack" class="flex transition-transform duration-300 ease-out" style="transform: translateX(0%);">
+              <!-- Populated dynamically with poster + description slides -->
+            </div>
+          </div>
+
+          <!-- Bottom Poster Strip & Dot Indicators -->
+          <div id="featuredCarouselIndicators" class="px-5 py-3 border-t border-slate-800/80 bg-slate-950/60 flex items-center gap-2 overflow-x-auto">
+            <!-- Populated dynamically -->
+          </div>
+        </section>
+
+        <!-- INTERACTIVE PRESENTATION SLIDE DECK (FILMSTRIP + 16:9 STAGE OR GRID SORTER) -->
+        <section aria-label="Interactive Presentation Slide Deck" class="rounded-2xl border border-slate-800 bg-slate-900/40 overflow-hidden">
+          <div id="moviesStudioSplit" class="flex flex-col lg:flex-row min-h-[540px]">
+            <!-- Left Filmstrip Sidebar -->
+            <aside class="lg:w-72 border-b lg:border-b-0 lg:border-r border-slate-800 bg-slate-900/50 overflow-x-auto lg:overflow-y-auto lg:max-h-[620px] shrink-0 p-3 flex lg:flex-col gap-2.5" id="moviesFilmstrip">
+              <!-- Populated dynamically by JS -->
+            </aside>
+
+            <!-- Main Slide Stage Viewport -->
+            <div id="moviesSlidePresenterStage" class="flex-1 bg-slate-950 p-4 sm:p-6 flex flex-col justify-between gap-4">
+              <div id="moviesActiveSlideCanvas" class="w-full max-w-5xl mx-auto slide-stage-transition">
+                <!-- Rendered active 16:9 slide goes here -->
+              </div>
+
+              <!-- Presenter Speaker Notes & Browse Bar -->
+              <div id="moviesSpeakerNotesBar" class="w-full max-w-5xl mx-auto border-t border-slate-800/80 pt-3 flex flex-col sm:flex-row sm:items-center justify-between gap-3 text-xs text-slate-400">
+                <div id="moviesSpeakerNotesText" class="leading-relaxed">
+                  Speaker Notes · Use Left / Right arrow keys to step through slides.
+                </div>
+                <div class="flex items-center gap-3 shrink-0">
+                  <button type="button" onclick="launchProxy('https://cineby.rocks')" class="text-purple-300 hover:text-purple-200 font-medium transition whitespace-nowrap">Cineby</button>
+                  <span aria-hidden="true" class="text-slate-700">·</span>
+                  <button type="button" onclick="launchProxy('https://tubitv.com/movies')" class="text-amber-300 hover:text-amber-200 font-medium transition whitespace-nowrap">Browse All Free on Tubi</button>
+                  <span aria-hidden="true" class="text-slate-700">·</span>
+                  <button type="button" onclick="launchProxy('https://www.disneyplus.com')" class="text-sky-300 hover:text-sky-200 font-medium transition whitespace-nowrap">Disney+</button>
+                  <span aria-hidden="true" class="text-slate-700">·</span>
+                  <button type="button" onclick="launchProxy('https://www.hulu.com')" class="text-emerald-300 hover:text-emerald-200 font-medium transition whitespace-nowrap">Hulu</button>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Slide Sorter Grid Mode -->
+          <div id="moviesGridSorterView" class="hidden p-4 sm:p-6 bg-slate-950">
+            <div id="moviesGridSorterContainer" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+              <!-- Populated dynamically by JS -->
+            </div>
+          </div>
+        </section>
+      </div>
+    </div>
+
+    <!-- TAB 2: ROBLOX ACCESS & LOGIN PORTAL -->
+    <div id="viewRoblox" class="hidden flex-1 overflow-y-auto p-4 sm:p-8 flex flex-col items-center justify-center">
+      <div class="w-full max-w-lg bg-slate-900/90 border border-slate-800 rounded-3xl p-6 sm:p-8 shadow-2xl relative overflow-hidden">
+
+        <div class="text-center mb-6">
+          <div class="w-12 h-12 rounded-2xl bg-red-600 mx-auto flex items-center justify-center font-black text-2xl text-white shadow-xl shadow-red-600/40 mb-3">
+            R
+          </div>
+          <h2 class="text-2xl font-black text-white tracking-tight">
+            Roblox Login & Verification Portal
+          </h2>
+          <p class="text-xs text-slate-400 mt-1">
+            Sign in with Password (works from any location), Quick Log In, or Cookie.
+          </p>
+        </div>
+
+        <!-- Mode Sub-Tabs -->
+        <div class="flex bg-slate-950 p-1 rounded-xl mb-4 border border-slate-800">
+          <button id="rblxTabQuickBtn" onclick="switchRblxTab('quick')" class="flex-1 py-2 text-xs font-semibold rounded-lg bg-red-600 text-white shadow transition flex items-center justify-center gap-1.5">
+            <i class="fa-solid fa-bolt"></i> Quick Log In
+          </button>
+          <button id="rblxTabDirectBtn" onclick="switchRblxTab('direct')" class="flex-1 py-2 text-xs font-semibold rounded-lg text-slate-400 hover:text-white transition flex items-center justify-center gap-1.5">
+            <i class="fa-solid fa-key"></i> Password
+          </button>
+          <button id="rblxTabCookieBtn" onclick="switchRblxTab('cookie')" class="flex-1 py-2 text-xs font-semibold rounded-lg text-slate-400 hover:text-white transition flex items-center justify-center gap-1.5">
+            <i class="fa-solid fa-cookie"></i> Cookie
+          </button>
+        </div>
+
+        <!-- Proxy Region Switcher (Location Mismatch Troubleshooting) -->
+        <div class="flex items-center justify-between bg-slate-950 border border-slate-800 rounded-xl px-3 py-2.5 mb-5 text-xs">
+          <div class="flex items-center gap-2 text-slate-300 font-medium">
+            <i class="fa-solid fa-globe text-cyan-400"></i>
+            <span>Proxy Region Node:</span>
+          </div>
+          <div class="flex items-center gap-1.5">
+            <select id="proxyRegionSelect" onchange="changeProxyRegion(this.value)" class="bg-slate-900 border border-slate-700 rounded-lg px-2.5 py-1 text-xs text-amber-300 font-bold focus:outline-none focus:border-cyan-500 cursor-pointer">
+              <option value="us-east1">US East (South Carolina)</option>
+              <option value="us-west1">US West (Oregon)</option>
+              <option value="eu-west1">EU West (Belgium)</option>
+              <option value="asia-east1">Asia East (Tokyo)</option>
+            </select>
+          </div>
+        </div>
+
+        <!-- Shared Status / 2FA / Interactive Challenge Runner (visible for both Quick Login and Password Login) -->
+        <div id="sharedRblxChallengeHost" class="mb-4 space-y-3">
+          <form id="quickChallengeForm" onsubmit="submitQuickChallenge(event)" class="hidden w-full bg-slate-950 border border-slate-800 rounded-2xl p-4 space-y-2 text-left">
+            <label class="block text-xs font-semibold text-amber-300">Enter 2-Step Verification Code from your email/authenticator:</label>
+            <div class="flex gap-2">
+              <input type="text" id="quickChallengeCode" required placeholder="6-digit code" class="flex-1 bg-slate-900 border border-slate-700 rounded-lg px-3 py-2 text-xs text-white focus:outline-none focus:border-cyan-500">
+              <button type="submit" class="px-4 py-2 bg-cyan-600 hover:bg-cyan-500 text-white text-xs font-bold rounded-lg transition">Verify</button>
+            </div>
+          </form>
+
+          <div id="mainQuickChallengeWrap" class="hidden w-full bg-slate-950 border border-slate-800 rounded-2xl p-4 space-y-2 text-left">
+            <div class="flex items-center justify-between">
+              <span class="text-xs font-semibold text-amber-300">Complete Roblox Verification</span>
+              <button type="button" onclick="closeMainChallengeRunner()" class="text-[11px] text-slate-400 hover:text-white">Cancel</button>
+            </div>
+            <iframe id="mainQuickChallengeFrame" src="about:blank" class="w-full h-[460px] rounded-xl border border-slate-700 bg-slate-950"></iframe>
+          </div>
+        </div>
+
+        <!-- Quick Log In Box -->
+        <div id="rblxTabQuick" class="flex flex-col items-center text-center">
+          <div class="w-full bg-amber-500/10 border border-amber-500/30 text-amber-200 text-xs rounded-xl p-3 mb-5 text-left flex items-start gap-3">
+            <i class="fa-solid fa-location-dot text-amber-400 text-base mt-0.5 shrink-0"></i>
+            <div>
+              <strong class="font-bold text-white">Getting "We couldn't match your device's location"?</strong>
+              <div class="text-[11px] text-amber-200/90 mt-0.5 leading-relaxed">
+                This portal's server runs in South Carolina (<span class="font-mono">us-east1</span>). If your phone has a different location/IP, Roblox blocks Quick Log In on mobile. Switch to the <button type="button" onclick="switchRblxTab('direct')" class="underline font-bold text-white hover:text-amber-300">Password</button> or <button type="button" onclick="switchRblxTab('cookie')" class="underline font-bold text-white hover:text-amber-300">Cookie</button> tab above — they work from any location!
+              </div>
+            </div>
+          </div>
+
+          <div class="w-full bg-slate-950 border border-slate-800 rounded-2xl p-6 mb-4 relative flex flex-col items-center">
+            <div class="text-[11px] text-slate-400 uppercase tracking-widest font-bold mb-2">6-Letter Quick Log In Code</div>
+            <div class="flex items-center gap-3">
+              <div id="mainQuickCodeDisplay" class="text-4xl font-mono font-black tracking-widest text-cyan-400 py-2 px-6 rounded-xl bg-slate-900 border border-slate-800 select-all shadow-inner">
+                ------
+              </div>
+              <button onclick="copyMainQuickCode()" title="Copy Code" class="p-3 bg-slate-800 hover:bg-slate-700 text-slate-200 rounded-xl border border-slate-700 transition">
+                <i class="fa-solid fa-copy text-sm"></i>
+              </button>
+            </div>
+            <div class="flex items-center gap-2 mt-4 text-xs text-slate-400">
+              <span id="mainQuickDot" class="inline-block w-2.5 h-2.5 rounded-full bg-emerald-500 animate-ping"></span>
+              <span id="mainQuickStatus">Waiting for approval on your phone...</span>
+            </div>
+          </div>
+
+          <div class="w-full grid grid-cols-1 sm:grid-cols-2 gap-4 text-left bg-slate-950/60 p-4 rounded-xl border border-slate-800 mb-5">
+            <div class="text-xs space-y-2">
+              <p class="font-bold text-slate-200">Instructions:</p>
+              <ol class="list-decimal list-inside space-y-1.5 text-slate-400 text-[11px]">
+                <li>Open <strong class="text-slate-200">Roblox</strong> on your phone or tablet.</li>
+                <li>Tap <strong class="text-slate-200">More (...)</strong> &gt; <strong class="text-slate-200">Quick Log In</strong>.</li>
+                <li>Enter the code above and confirm (requires South Carolina / <span class="font-mono">us-east1</span> IP match).</li>
+              </ol>
+            </div>
+            <div class="flex flex-col items-center justify-center border-t sm:border-t-0 sm:border-l border-slate-800 pt-3 sm:pt-0 sm:pl-3">
+              <img id="mainQrImage" src="" alt="Scan QR Code" class="w-24 h-24 rounded-lg bg-white p-1 shadow hidden">
+              <span class="text-[10px] text-slate-500 mt-1">Scan with phone</span>
+            </div>
+          </div>
+
+          <div class="flex items-center gap-3">
+            <button onclick="refreshMainQuickCode(true)" class="text-xs text-slate-400 hover:text-white flex items-center gap-1.5 transition">
+              <i class="fa-solid fa-arrows-rotate"></i> Refresh Code
+            </button>
+            <span class="text-slate-700">|</span>
+            <button onclick="launchProxy('https://www.roblox.com/login')" class="text-xs text-slate-400 hover:text-white flex items-center gap-1.5 transition">
+              <i class="fa-solid fa-arrow-up-right-from-square"></i> Open Roblox Login Page
+            </button>
+          </div>
+        </div>
+
+        <!-- Password Log In Box -->
+        <div id="rblxTabDirect" class="hidden flex-col text-left">
+          <div class="w-full bg-emerald-500/10 border border-emerald-500/20 text-emerald-200 text-[11px] rounded-xl p-3 mb-4">
+            <strong class="text-white">Recommended for remote locations:</strong> Automatically handles Proof-of-Work and opens any Roblox human check or 2-Step Verification right here.
+          </div>
+          <form onsubmit="handleDirectLogin(event)" class="space-y-4">
+            <div>
+              <label class="block text-xs font-semibold text-slate-300 mb-1">Username / Email / Phone</label>
+              <input type="text" id="directUserField" value="" required placeholder="Roblox Username" class="w-full bg-slate-950 border border-slate-800 rounded-xl py-2.5 px-3 text-sm text-white focus:outline-none focus:border-red-500">
+            </div>
+            <div>
+              <label class="block text-xs font-semibold text-slate-300 mb-1">Password</label>
+              <input type="password" id="directPassField" required placeholder="Roblox Password" class="w-full bg-slate-950 border border-slate-800 rounded-xl py-2.5 px-3 text-sm text-white focus:outline-none focus:border-red-500">
+            </div>
+            <div id="directErrBox" class="hidden text-xs text-rose-400 bg-rose-950/40 border border-rose-800/50 p-3 rounded-xl"></div>
+            <button type="submit" id="directLoginSubmitBtn" class="w-full py-3 bg-red-600 hover:bg-red-500 active:scale-[0.99] text-white font-bold text-sm rounded-xl shadow-lg transition flex items-center justify-center gap-2">
+              <i class="fa-solid fa-arrow-right-to-bracket"></i> Log In with Password
+            </button>
+          </form>
+        </div>
+
+        <!-- Cookie Log In Box -->
+        <div id="rblxTabCookie" class="hidden flex-col text-left">
+          <form onsubmit="handleCookieLogin(event)" class="space-y-4">
+            <div>
+              <label class="block text-xs font-semibold text-slate-300 mb-1">.ROBLOSECURITY Cookie</label>
+              <textarea id="cookieInputField" rows="3" placeholder="_|WARNING:-DO-NOT-SHARE-THIS..." required class="w-full bg-slate-950 border border-slate-800 rounded-xl p-3 text-xs font-mono text-white focus:outline-none focus:border-red-500 resize-none"></textarea>
+            </div>
+            <div id="cookieErrBox" class="hidden text-xs text-rose-400 bg-rose-950/40 border border-rose-800/50 p-3 rounded-xl"></div>
+            <button type="submit" id="cookieLoginSubmitBtn" class="w-full py-3 bg-slate-800 hover:bg-slate-700 text-white font-bold text-sm rounded-xl border border-slate-700 transition flex items-center justify-center gap-2">
+              <i class="fa-solid fa-cookie-bite"></i> Sign In with Cookie
+            </button>
+          </form>
+        </div>
+
+      </div>
+    </div>
+
+    <!-- TAB 3: SURF PROXY -->
+    <div id="viewSurf" class="hidden flex-1 overflow-y-auto p-4 sm:p-8 flex flex-col items-center justify-start">
+      <div class="w-full max-w-3xl flex flex-col items-center text-center mt-6 mb-8">
+        <div class="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-amber-500/10 border border-amber-500/20 text-amber-400 text-xs font-semibold mb-4">
+          <span class="w-2 h-2 rounded-full bg-amber-400 animate-ping"></span>
+          Wisp WebSocket & Proxy Enabled
+        </div>
+        <h2 class="text-4xl font-black text-white mb-3">Surf the Unblocked Web</h2>
+        <p class="text-slate-400 text-sm max-w-lg mb-8">
+          Enter any URL or search query to browse freely without restrictions.
+        </p>
+
+        <div class="w-full relative shadow-2xl">
+          <form onsubmit="handleSurfSubmit(event)" class="relative flex items-center">
+            <div class="absolute left-4 text-slate-400">
+              <i class="fa-solid fa-magnifying-glass text-base"></i>
+            </div>
+            <input type="text" id="surfInput" placeholder="Enter URL or search DuckDuckGo..." required class="w-full bg-slate-900 border border-slate-700/80 rounded-2xl py-4 pl-12 pr-28 text-white placeholder-slate-500 text-sm focus:outline-none focus:border-amber-500 transition">
+            <button type="submit" class="absolute right-2 px-5 py-2.5 bg-amber-600 hover:bg-amber-500 text-white text-xs font-bold rounded-xl shadow-lg transition">
+              Go
+            </button>
+          </form>
+        </div>
+
+        <div class="flex flex-wrap items-center justify-center gap-2 mt-6">
+          <button onclick="switchMainTab('movies')" class="px-3.5 py-1.5 rounded-xl bg-slate-900 border border-slate-800 hover:border-amber-500/50 text-slate-300 hover:text-white text-xs font-semibold transition flex items-center gap-2">
+            <i class="fa-solid fa-film text-amber-400"></i> Movies
+          </button>
+          <button onclick="launchProxy('https://gd-webport.pages.dev/')" class="px-3.5 py-1.5 rounded-xl bg-slate-900 border border-slate-800 hover:border-emerald-500/50 text-slate-300 hover:text-white text-xs font-semibold transition flex items-center gap-2">
+            <span class="text-emerald-400 font-bold">GD</span> GD Webport
+          </button>
+          <button onclick="launchProxy('https://www.roblox.com')" class="px-3.5 py-1.5 rounded-xl bg-slate-900 border border-slate-800 hover:border-red-500/50 text-slate-300 hover:text-white text-xs font-semibold transition flex items-center gap-2">
+            <span class="text-red-500 font-bold">R</span> Roblox
+          </button>
+          <button onclick="openYouTubeNoCookie()" class="px-3.5 py-1.5 rounded-xl bg-slate-900 border border-slate-800 hover:border-rose-500/50 text-slate-300 hover:text-white text-xs font-semibold transition flex items-center gap-2">
+            <i class="fa-solid fa-shield-halved text-rose-400"></i> YouTube No-Cookie
+          </button>
+          <button onclick="launchProxy('https://invidious.io')" class="px-3.5 py-1.5 rounded-xl bg-slate-900 border border-slate-800 hover:border-red-500/50 text-slate-300 hover:text-white text-xs font-semibold transition flex items-center gap-2">
+            <i class="fa-brands fa-youtube text-red-500"></i> YouTube (No Sign-In)
+          </button>
+          <button onclick="launchProxy('https://discord.com/app')" class="px-3.5 py-1.5 rounded-xl bg-slate-900 border border-slate-800 hover:border-indigo-500/50 text-slate-300 hover:text-white text-xs font-semibold transition flex items-center gap-2">
+            <i class="fa-brands fa-discord text-indigo-400"></i> Discord
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- TAB 4: CLOAKING & STEALTH -->
+    <div id="viewCloak" class="hidden flex-1 overflow-y-auto p-4 sm:p-8 flex flex-col items-center justify-start">
+      <div class="w-full max-w-xl bg-slate-900 border border-slate-800 rounded-3xl p-6 sm:p-8 shadow-2xl">
+        <h2 class="text-2xl font-black text-white flex items-center gap-2 mb-2">
+          <i class="fa-solid fa-mask text-amber-400"></i> Tab Cloaking & Stealth
+        </h2>
+        <p class="text-xs text-slate-400 mb-6">Disguise this browser tab to look like school apps, and configure emergency panic redirect.</p>
+
+        <div class="space-y-3 mb-6">
+          <label class="block text-xs font-bold text-slate-300 uppercase tracking-wider">Tab Disguise Preset</label>
+          <div class="grid grid-cols-2 gap-2.5">
+            <button onclick="applyTabCloak('deltamath')" class="p-3 bg-slate-950 hover:bg-slate-800/80 rounded-xl border border-indigo-500/40 text-left transition flex items-center gap-3">
+              <img src="https://www.deltamath.com/favicon.ico" class="w-5 h-5 rounded" alt="DeltaMath" onerror="this.style.display='none'">
+              <span class="text-xs font-semibold text-indigo-300">DeltaMath (Default)</span>
+            </button>
+            <button onclick="applyTabCloak('classroom')" class="p-3 bg-slate-950 hover:bg-slate-800/80 rounded-xl border border-slate-800 text-left transition flex items-center gap-3">
+              <img src="https://ssl.gstatic.com/classroom/favicon.png" class="w-5 h-5" alt="Classroom">
+              <span class="text-xs font-semibold text-slate-200">Google Classroom</span>
+            </button>
+            <button onclick="applyTabCloak('drive')" class="p-3 bg-slate-950 hover:bg-slate-800/80 rounded-xl border border-slate-800 text-left transition flex items-center gap-3">
+              <img src="https://ssl.gstatic.com/docs/doclist/images/drive_2022q3_32dp.png" class="w-5 h-5" alt="Drive">
+              <span class="text-xs font-semibold text-slate-200">Google Drive</span>
+            </button>
+            <button onclick="applyTabCloak('docs')" class="p-3 bg-slate-950 hover:bg-slate-800/80 rounded-xl border border-slate-800 text-left transition flex items-center gap-3">
+              <img src="https://ssl.gstatic.com/docs/documents/images/kix-favicon7.ico" class="w-5 h-5" alt="Docs">
+              <span class="text-xs font-semibold text-slate-200">Google Docs</span>
+            </button>
+            <button onclick="applyTabCloak('canvas')" class="p-3 bg-slate-950 hover:bg-slate-800/80 rounded-xl border border-slate-800 text-left transition flex items-center gap-3">
+              <img src="https://du11hjcvx0uqb.cloudfront.net/dist/images/favicon-e10d657a73.ico" class="w-5 h-5" alt="Canvas">
+              <span class="text-xs font-semibold text-slate-200">Canvas LMS</span>
+            </button>
+          </div>
+        </div>
+
+        <div class="bg-slate-950 p-4 rounded-2xl border border-slate-800 text-xs space-y-2 mb-4">
+          <div class="flex items-center justify-between">
+            <span class="font-bold text-slate-200">Panic Key</span>
+            <kbd class="px-2 py-1 bg-slate-800 text-slate-300 rounded font-mono text-[10px]">Escape or ~</kbd>
+          </div>
+          <p class="text-slate-400 text-[11px]">
+            Pressing Escape or tilde immediately redirects the tab to DeltaMath.
+          </p>
+        </div>
+
+        <label class="flex items-center justify-between bg-slate-950 p-4 rounded-2xl border border-slate-800 text-xs cursor-pointer hover:border-indigo-500/40 transition">
+          <div class="pr-3">
+            <div class="font-bold text-slate-200">Auto-Redirect to about:blank if Blocked</div>
+            <div class="text-slate-400 text-[11px] mt-0.5">Automatically opens an about:blank window if a site, game, or frame is blocked.</div>
+          </div>
+          <input type="checkbox" id="autoAboutBlankToggle" checked onchange="toggleAutoAboutBlankOnBlock(this.checked)" class="w-4 h-4 accent-indigo-500 rounded cursor-pointer shrink-0">
+        </label>
+
+        <div class="mt-6 pt-6 border-t border-slate-800">
+          <button onclick="launchAboutBlank()" class="w-full py-3 bg-slate-800 hover:bg-slate-700 text-white text-xs font-bold rounded-xl border border-slate-700 transition flex items-center justify-center gap-2">
+            <i class="fa-solid fa-ghost text-amber-400"></i> Open in about:blank Window
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- OWNER SIGN IN & CONSOLE VIEW -->
+    <div id="viewOwner" class="hidden flex-1 overflow-y-auto p-4 sm:p-8 flex flex-col items-center justify-start">
+      <div class="w-full max-w-4xl my-auto space-y-5">
+
+        <!-- Unauthenticated Card: First-Run Setup Claim or Owner Login -->
+        <div id="ownerAuthCard" class="max-w-lg mx-auto bg-slate-900 border border-slate-800 rounded-3xl p-6 sm:p-8 shadow-2xl space-y-5">
+          <div class="flex items-center gap-3.5">
+            <div class="w-12 h-12 rounded-2xl bg-amber-500/15 border border-amber-500/35 flex items-center justify-center text-amber-400 text-xl shrink-0">
+              <i class="fa-solid fa-crown"></i>
+            </div>
+            <div>
+              <h2 id="ownerAuthTitle" class="text-xl font-black text-white">Owner Sign In</h2>
+              <p id="ownerAuthSubtitle" class="text-xs text-slate-400">Sign in to see live visitor activity, searches, games played, and manage portal settings.</p>
+            </div>
+          </div>
+
+          <div id="ownerSetupNotice" class="hidden bg-amber-950/60 border border-amber-500/40 rounded-2xl p-4 text-xs text-amber-200 space-y-1">
+            <div class="font-bold text-amber-300 flex items-center gap-1.5">
+              <i class="fa-solid fa-key"></i>
+              <span>First-Run Owner Password Setup</span>
+            </div>
+            <p class="text-amber-100/90 leading-relaxed">
+              No Owner secret is set in environment variables yet. Claim the Owner account below by setting your Owner password (8+ characters), or set OWNER_PASSWORD in Settings &rarr; Secrets before sharing.
+            </p>
+          </div>
+
+          <form id="ownerAuthForm" onsubmit="handleOwnerAuthSubmit(event)" class="space-y-4">
+            <div>
+              <label for="ownerUsernameInput" class="block text-xs font-semibold text-slate-300 mb-1.5">Owner Username</label>
+              <input id="ownerUsernameInput" type="text" value="Owner" autocomplete="username" required class="w-full bg-slate-950 border border-slate-800 focus:border-amber-500 rounded-xl px-4 py-2.5 text-sm text-white focus:outline-none">
+            </div>
+
+            <div>
+              <label for="ownerPasswordInput" class="block text-xs font-semibold text-slate-300 mb-1.5">Owner Password</label>
+              <div class="relative">
+                <input id="ownerPasswordInput" type="password" placeholder="Enter Owner password" autocomplete="current-password" required class="w-full bg-slate-950 border border-slate-800 focus:border-amber-500 rounded-xl pl-4 pr-11 py-2.5 text-sm text-white focus:outline-none">
+                <button type="button" onclick="toggleOwnerPasswordVisibility()" aria-label="Toggle password visibility" class="absolute right-2.5 top-1/2 -translate-y-1/2 text-slate-400 hover:text-white px-2 py-1 text-xs">
+                  <i id="ownerPwdEyeIcon" class="fa-solid fa-eye"></i>
+                </button>
+              </div>
+            </div>
+
+            <div id="ownerConfirmWrap" class="hidden">
+              <label for="ownerConfirmInput" class="block text-xs font-semibold text-slate-300 mb-1.5">Confirm Owner Password</label>
+              <input id="ownerConfirmInput" type="password" placeholder="Confirm Owner password" autocomplete="new-password" class="w-full bg-slate-950 border border-slate-800 focus:border-amber-500 rounded-xl px-4 py-2.5 text-sm text-white focus:outline-none">
+            </div>
+
+            <div id="ownerAuthError" class="hidden bg-rose-950/70 border border-rose-500/40 text-rose-200 rounded-xl px-4 py-2.5 text-xs font-medium"></div>
+
+            <button id="ownerAuthSubmitBtn" type="submit" class="w-full py-3 bg-amber-600 hover:bg-amber-500 active:scale-[0.99] text-slate-950 font-black text-sm rounded-xl shadow-lg transition flex items-center justify-center gap-2">
+              <i class="fa-solid fa-right-to-bracket"></i>
+              <span id="ownerAuthSubmitLabel">Sign In as Owner</span>
+            </button>
+          </form>
+        </div>
+
+        <!-- Authenticated Card: Owner Console + Live Activity Monitor -->
+        <div id="ownerConsoleCard" class="hidden bg-slate-900 border border-emerald-500/30 rounded-3xl p-5 sm:p-7 shadow-2xl space-y-6">
+          <div class="flex flex-wrap items-center justify-between gap-4 border-b border-slate-800 pb-4">
+            <div class="flex items-center gap-3">
+              <div class="w-11 h-11 rounded-2xl bg-emerald-500/15 border border-emerald-500/40 flex items-center justify-center text-emerald-400 text-lg shrink-0">
+                <i class="fa-solid fa-shield-check"></i>
+              </div>
+              <div>
+                <div class="flex items-center gap-2">
+                  <h2 id="ownerConsoleUsername" class="text-lg font-black text-white">Owner</h2>
+                  <span id="ownerAuthModeLabel" class="text-[11px] font-semibold text-emerald-300 bg-emerald-500/15 border border-emerald-500/30 px-2 py-0.5 rounded-md">Verified</span>
+                </div>
+                <p class="text-xs text-slate-400">Monitor what visitors search, play, watch, and browse in real time.</p>
+              </div>
+            </div>
+            <button type="button" onclick="ownerLogout()" class="px-3.5 py-2 bg-slate-800 hover:bg-rose-600/80 text-slate-200 hover:text-white text-xs font-bold rounded-xl border border-slate-700 transition flex items-center gap-1.5">
+              <i class="fa-solid fa-right-from-bracket"></i> Sign Out
+            </button>
+          </div>
+
+          <div class="grid grid-cols-2 sm:grid-cols-4 gap-3">
+            <div class="bg-slate-950 border border-slate-800 rounded-2xl p-3.5 text-center">
+              <div id="ownerStatSessions" class="text-xl font-black text-white font-slides-mono">0</div>
+              <div class="text-[11px] text-slate-400 mt-0.5">Portal Sessions</div>
+            </div>
+            <div class="bg-slate-950 border border-slate-800 rounded-2xl p-3.5 text-center">
+              <div id="ownerStatRoblox" class="text-xl font-black text-amber-400 font-slides-mono">0</div>
+              <div class="text-[11px] text-slate-400 mt-0.5">Roblox Signed In</div>
+            </div>
+            <div class="bg-slate-950 border border-slate-800 rounded-2xl p-3.5 text-center">
+              <div id="ownerStatActions" class="text-xl font-black text-sky-400 font-slides-mono">0</div>
+              <div class="text-[11px] text-slate-400 mt-0.5">Logged Actions</div>
+            </div>
+            <div class="bg-slate-950 border border-slate-800 rounded-2xl p-3.5 text-center">
+              <div id="ownerStatOwnerSessions" class="text-xl font-black text-emerald-400 font-slides-mono">1</div>
+              <div class="text-[11px] text-slate-400 mt-0.5">Owner Tokens</div>
+            </div>
+          </div>
+
+          <!-- Live Visitor Activity Monitor -->
+          <div class="bg-slate-950 border border-slate-800 rounded-2xl p-4 sm:p-5 space-y-4">
+            <div class="flex flex-wrap items-center justify-between gap-3">
+              <div>
+                <h3 class="text-sm font-black text-white flex items-center gap-2">
+                  <i class="fa-solid fa-eye text-amber-400"></i>
+                  <span>Live Visitor Activity</span>
+                </h3>
+                <p class="text-[11px] text-slate-400">See every search, game played, movie opened, and proxied URL.</p>
+              </div>
+              <div class="flex items-center gap-2">
+                <button id="ownerAutoRefreshBtn" type="button" onclick="toggleOwnerAutoRefresh()" class="px-3 py-1.5 rounded-lg bg-emerald-600/20 border border-emerald-500/40 text-emerald-300 text-xs font-semibold transition flex items-center gap-1.5">
+                  <i class="fa-solid fa-bolt"></i>
+                  <span id="ownerAutoRefreshText">Live: ON (4s)</span>
+                </button>
+                <button type="button" onclick="refreshOwnerDashboard()" class="px-3 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-200 text-xs font-semibold border border-slate-700 transition flex items-center gap-1.5">
+                  <i class="fa-solid fa-rotate"></i> Refresh
+                </button>
+                <button type="button" onclick="clearOwnerActivity()" class="px-3 py-1.5 rounded-lg bg-slate-800 hover:bg-rose-600/80 text-slate-300 hover:text-white text-xs font-semibold border border-slate-700 transition">
+                  Clear Log
+                </button>
+              </div>
+            </div>
+
+            <!-- Active Visitors Strip -->
+            <div class="space-y-1.5">
+              <div class="text-[11px] font-semibold text-slate-400 uppercase tracking-wider">Recent Visitors</div>
+              <div id="ownerActiveVisitors" class="flex flex-wrap gap-2">
+                <span class="text-xs text-slate-500">Waiting for visitor activity...</span>
+              </div>
+            </div>
+
+            <!-- Filter Controls -->
+            <div class="flex flex-col sm:flex-row gap-2.5 sm:items-center justify-between border-t border-slate-800/80 pt-3">
+              <div class="flex items-center gap-1 bg-slate-900 p-1 rounded-xl border border-slate-800 text-[11px] font-semibold overflow-x-auto">
+                <button type="button" onclick="setOwnerActivityFilter('all', this)" class="owner-act-tab px-2.5 py-1 rounded-lg bg-amber-600 text-white whitespace-nowrap shrink-0">All</button>
+                <button type="button" onclick="setOwnerActivityFilter('search', this)" class="owner-act-tab px-2.5 py-1 rounded-lg text-slate-400 hover:text-white whitespace-nowrap shrink-0">Searches</button>
+                <button type="button" onclick="setOwnerActivityFilter('play', this)" class="owner-act-tab px-2.5 py-1 rounded-lg text-slate-400 hover:text-white whitespace-nowrap shrink-0">Games Played</button>
+                <button type="button" onclick="setOwnerActivityFilter('movie', this)" class="owner-act-tab px-2.5 py-1 rounded-lg text-slate-400 hover:text-white whitespace-nowrap shrink-0">Movies</button>
+                <button type="button" onclick="setOwnerActivityFilter('browse', this)" class="owner-act-tab px-2.5 py-1 rounded-lg text-slate-400 hover:text-white whitespace-nowrap shrink-0">Proxy / URLs</button>
+                <button type="button" onclick="setOwnerActivityFilter('tab', this)" class="owner-act-tab px-2.5 py-1 rounded-lg text-slate-400 hover:text-white whitespace-nowrap shrink-0">Tabs &amp; Cloak</button>
+                <button type="button" onclick="setOwnerActivityFilter('roblox', this)" class="owner-act-tab px-2.5 py-1 rounded-lg text-slate-400 hover:text-white whitespace-nowrap shrink-0">Roblox</button>
+              </div>
+              <input id="ownerActivitySearch" type="text" oninput="loadOwnerActivity()" placeholder="Filter by visitor, game, query..." class="w-full sm:w-56 bg-slate-900 border border-slate-800 focus:border-amber-500 rounded-xl px-3 py-1.5 text-xs text-white focus:outline-none">
+            </div>
+
+            <!-- Activity Feed Items -->
+            <div id="ownerActivityList" class="max-h-80 overflow-y-auto divide-y divide-slate-800/70 rounded-xl border border-slate-800/80 bg-slate-900/50">
+              <div class="p-4 text-center text-xs text-slate-500">No activity recorded yet.</div>
+            </div>
+          </div>
+
+          <form onsubmit="saveOwnerSettings(event)" class="bg-slate-950 border border-slate-800 rounded-2xl p-4 space-y-3">
+            <div class="flex items-center justify-between">
+              <label for="ownerAnnouncementInput" class="text-xs font-bold text-slate-200">Portal Banner Announcement</label>
+              <span class="text-[11px] text-slate-500">Max 160 chars</span>
+            </div>
+            <input id="ownerAnnouncementInput" type="text" maxlength="160" placeholder="Optional announcement shown across the portal..." class="w-full bg-slate-900 border border-slate-800 focus:border-amber-500 rounded-xl px-3.5 py-2 text-xs text-white focus:outline-none">
+            <div id="ownerSettingsFeedback" class="hidden text-xs font-medium text-emerald-300"></div>
+            <div class="flex flex-wrap items-center gap-2">
+              <button type="submit" class="px-4 py-2 bg-amber-600 hover:bg-amber-500 text-slate-950 text-xs font-black rounded-xl transition">
+                Save Announcement
+              </button>
+              <button type="button" onclick="clearOwnerAnnouncement()" class="px-3.5 py-2 bg-slate-800 hover:bg-slate-700 text-slate-300 text-xs font-semibold rounded-xl border border-slate-700 transition">
+                Clear Banner
+              </button>
+            </div>
+          </form>
+        </div>
+
+      </div>
+    </div>
+
+    <!-- IN-APP BROWSER VIEW -->
+    <div id="viewBrowser" class="hidden flex-1 flex flex-col bg-slate-950">
+      <div class="h-11 bg-slate-900 border-b border-slate-800 flex items-center gap-2 px-3 shrink-0">
+        <button onclick="browserNav('back')" title="Back" class="w-7 h-7 rounded hover:bg-slate-800 text-slate-400 hover:text-white flex items-center justify-center text-xs transition">
+          <i class="fa-solid fa-arrow-left"></i>
+        </button>
+        <button onclick="browserNav('forward')" title="Forward" class="w-7 h-7 rounded hover:bg-slate-800 text-slate-400 hover:text-white flex items-center justify-center text-xs transition">
+          <i class="fa-solid fa-arrow-right"></i>
+        </button>
+        <button onclick="browserNav('reload')" title="Reload" class="w-7 h-7 rounded hover:bg-slate-800 text-slate-400 hover:text-white flex items-center justify-center text-xs transition">
+          <i class="fa-solid fa-rotate-right"></i>
+        </button>
+        <button onclick="closeBrowser()" title="Home" class="w-7 h-7 rounded hover:bg-slate-800 text-slate-400 hover:text-white flex items-center justify-center text-xs transition">
+          <i class="fa-solid fa-house"></i>
+        </button>
+
+        <div class="hidden sm:flex items-center gap-1 border-x border-slate-800 px-2">
+          <button onclick="document.getElementById('proxyFrame').src='about:blank';switchMainTab('movies');" class="text-xs px-2 py-1 rounded hover:bg-slate-800 text-amber-300 font-bold transition flex items-center gap-1 whitespace-nowrap">
+            Movies
+          </button>
+          <button onclick="launchProxy('https://cineby.rocks')" class="text-xs px-2 py-1 rounded hover:bg-slate-800 text-purple-300 font-bold transition flex items-center gap-1 whitespace-nowrap">
+            Cineby
+          </button>
+          <button onclick="launchProxy('https://tubitv.com/movies')" class="text-xs px-2 py-1 rounded hover:bg-slate-800 text-sky-300 font-bold transition flex items-center gap-1 whitespace-nowrap">
+            Tubi Free
+          </button>
+          <button onclick="openYouTubeNoCookie()" class="text-xs px-2 py-1 rounded hover:bg-slate-800 text-rose-300 font-bold transition flex items-center gap-1 whitespace-nowrap">
+            YT No-Cookie
+          </button>
+          <button onclick="launchProxy('https://www.roblox.com/home')" class="text-xs px-2 py-1 rounded hover:bg-slate-800 text-rose-400 font-bold transition flex items-center gap-1 whitespace-nowrap">
+            Roblox
+          </button>
+        </div>
+
+        <div class="flex-1 flex items-center bg-slate-950 rounded-lg border border-slate-800 px-3 py-1">
+          <i class="fa-solid fa-shield text-[10px] text-emerald-400 mr-2"></i>
+          <input type="text" id="browserUrlBar" onkeydown="if(event.key==='Enter') navigateBrowser(this.value)" value="" class="w-full bg-transparent text-xs text-slate-200 focus:outline-none">
+        </div>
+
+        <button id="gdHacksToolbarBtn" onclick="toggleGdHacksFromPortal()" title="Toggle GD Hacks Mod Menu (RShift / F9)" class="hidden text-xs px-2.5 py-1 rounded-lg bg-amber-500/20 hover:bg-amber-500/35 text-amber-300 border border-amber-500/40 font-bold transition flex items-center gap-1.5">
+          <i class="fa-solid fa-sliders"></i>
+          <span class="hidden sm:inline">GD Hacks</span>
+        </button>
+
+        <button onclick="openCurrentBrowserInAboutBlank()" title="Open this page in about:blank" class="text-xs px-2.5 py-1 rounded-lg bg-slate-800 hover:bg-slate-700 text-amber-300 border border-slate-700 font-semibold transition flex items-center gap-1.5 whitespace-nowrap">
+          <i class="fa-solid fa-ghost"></i>
+          <span class="hidden sm:inline">about:blank</span>
+        </button>
+
+        <button onclick="toggleFullscreen()" title="Fullscreen" class="w-7 h-7 rounded hover:bg-slate-800 text-slate-400 hover:text-white flex items-center justify-center text-xs transition">
+          <i class="fa-solid fa-expand"></i>
+        </button>
+
+        <button onclick="closeBrowser()" title="Close Browser" class="text-xs bg-slate-800 hover:bg-slate-700 text-slate-300 hover:text-white px-2.5 py-1 rounded-lg border border-slate-700 transition">
+          Exit
+        </button>
+      </div>
+
+      <div class="flex-1 relative bg-black">
+        <iframe id="proxyFrame" src="about:blank" allow="autoplay; fullscreen; microphone; camera; gamepad" class="w-full h-full border-0"></iframe>
+        <div id="proxyBlockedOverlay" class="hidden absolute inset-0 z-20 bg-slate-950/95 backdrop-blur-md flex items-center justify-center p-4">
+          <div class="max-w-md w-full bg-slate-900 border border-slate-800 rounded-2xl p-6 text-center shadow-2xl space-y-4">
+            <div class="w-12 h-12 rounded-2xl bg-amber-500/15 border border-amber-500/35 text-amber-400 flex items-center justify-center text-xl mx-auto">
+              <i class="fa-solid fa-ghost"></i>
+            </div>
+            <div>
+              <h3 class="text-lg font-extrabold text-white">Blocked — Redirect to about:blank</h3>
+              <p id="proxyBlockedReason" class="text-xs text-slate-400 mt-1 break-words">This content appears blocked in the embedded frame.</p>
+            </div>
+            <div class="space-y-2">
+              <button type="button" onclick="openCurrentBrowserInAboutBlank()" class="w-full py-2.5 px-4 rounded-xl bg-indigo-600 hover:bg-indigo-500 text-white text-xs font-bold transition shadow-lg flex items-center justify-center gap-2">
+                <i class="fa-solid fa-arrow-up-right-from-square"></i> Redirect to about:blank
+              </button>
+              <button type="button" onclick="openDirectUrlInAboutBlank()" class="w-full py-2.5 px-4 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-200 text-xs font-semibold border border-slate-700 transition">
+                Try Direct URL in about:blank
+              </button>
+              <button type="button" onclick="hideProxyBlockedOverlay()" class="w-full py-2 px-4 rounded-xl text-slate-400 hover:text-white text-xs font-medium transition">
+                Dismiss
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+  </main>
+
+  <script>
+    const PINNED_GAMES = [
+      {
+        id: 'gd-webport',
+        name: 'Geometry Dash 2.2 Webport',
+        desc: 'Online user-made levels, search, editor & custom songs',
+        category: 'gd',
+        featured: true,
+        url: 'https://gd-webport.pages.dev/',
+        badge: 'User Levels',
+        badgeColor: 'bg-emerald-500/20 text-emerald-300 border-emerald-500/40',
+        isLocalRoute: false
+      },
+      {
+        id: 'web-dashers',
+        name: 'Web Dashers (GD User Levels)',
+        desc: 'Custom online levels, icon kit, creator & tweaks',
+        category: 'gd',
+        featured: true,
+        url: 'https://web-dashers.github.io/',
+        badge: 'Online GD',
+        badgeColor: 'bg-teal-500/20 text-teal-300 border-teal-500/40',
+        isLocalRoute: false
+      },
+      {
+        id: '851',
+        name: 'Grand Theft Auto 3',
+        desc: 'PC WebGL · Liberty City',
+        category: 'gta',
+        special: ['gta', 'port'],
+        featured: true,
+        url: '/gn-math/html/851.html',
+        cover: '/gn-math/covers/851.png',
+        badge: 'GTA · WebGL',
+        badgeColor: 'bg-amber-500/20 text-amber-300 border-amber-500/40',
+        isLocalRoute: true
+      },
+      {
+        id: 'gta-chinatown-wars',
+        name: 'Grand Theft Auto: Chinatown Wars (DS)',
+        desc: 'Nintendo DS · Liberty City',
+        category: 'gta',
+        special: ['gta', 'emulator'],
+        featured: true,
+        url: '/gta/play/gta-chinatown-wars',
+        cover: '/gta/cover/gta-chinatown-wars',
+        badge: 'GTA · DS',
+        badgeColor: 'bg-red-500/20 text-red-300 border-red-500/40',
+        isLocalRoute: true
+      },
+      {
+        id: 'gta-advance',
+        name: 'Grand Theft Auto Advance (GBA)',
+        desc: 'Game Boy Advance · Liberty City',
+        category: 'gta',
+        special: ['gta', 'emulator'],
+        featured: true,
+        url: '/gta/play/gta-advance',
+        cover: '/gta/cover/gta-advance',
+        badge: 'GTA · GBA',
+        badgeColor: 'bg-sky-500/20 text-sky-300 border-sky-500/40',
+        isLocalRoute: true
+      },
+      {
+        id: 'gta-2-ps1',
+        name: 'Grand Theft Auto 2 (PS1)',
+        desc: 'PlayStation · Anywhere City',
+        category: 'gta',
+        special: ['gta', 'emulator'],
+        featured: true,
+        url: '/gta/play/gta-2-ps1',
+        cover: '/gta/cover/gta-2-ps1',
+        badge: 'GTA · PS1',
+        badgeColor: 'bg-rose-500/20 text-rose-300 border-rose-500/40',
+        isLocalRoute: true
+      },
+      {
+        id: 'gta-1-ps1',
+        name: 'Grand Theft Auto (PS1)',
+        desc: 'PlayStation · 1997 Classic',
+        category: 'gta',
+        special: ['gta', 'emulator'],
+        featured: true,
+        url: '/gta/play/gta-1-ps1',
+        cover: '/gta/cover/gta-1-ps1',
+        badge: 'GTA · PS1',
+        badgeColor: 'bg-orange-500/20 text-orange-300 border-orange-500/40',
+        isLocalRoute: true
+      },
+      {
+        id: 'gta-london-ps1',
+        name: 'Grand Theft Auto: London 1969 (PS1)',
+        desc: 'PlayStation · London 1969',
+        category: 'gta',
+        special: ['gta', 'emulator'],
+        featured: false,
+        url: '/gta/play/gta-london-ps1',
+        cover: '/gta/cover/gta-london-ps1',
+        badge: 'GTA · PS1',
+        badgeColor: 'bg-emerald-500/20 text-emerald-300 border-emerald-500/40',
+        isLocalRoute: true
+      },
+      {
+        id: 'gta-1-dos',
+        name: 'Grand Theft Auto (DOS 3Dfx)',
+        desc: 'PC 3Dfx · Original 1997 Edition',
+        category: 'gta',
+        special: ['gta', 'port'],
+        featured: false,
+        url: '/gta/play/gta-1-dos',
+        cover: '/gta/cover/gta-1-dos',
+        badge: 'GTA · DOS',
+        badgeColor: 'bg-amber-500/20 text-amber-300 border-amber-500/40',
+        isLocalRoute: true
+      },
+      {
+        id: 'gta-london-dos',
+        name: 'Grand Theft Auto: London 1969 (DOS)',
+        desc: 'PC 3Dfx · London 1969 Pack',
+        category: 'gta',
+        special: ['gta', 'port'],
+        featured: false,
+        url: '/gta/play/gta-london-dos',
+        cover: '/gta/cover/gta-london-dos',
+        badge: 'GTA · DOS',
+        badgeColor: 'bg-emerald-500/20 text-emerald-300 border-emerald-500/40',
+        isLocalRoute: true
+      },
+      {
+        id: 'gta-2-gbc',
+        name: 'Grand Theft Auto 2 (GBC)',
+        desc: 'Game Boy Color · Fast Load',
+        category: 'gta',
+        special: ['gta', 'emulator'],
+        featured: false,
+        url: '/gta/play/gta-2-gbc',
+        cover: '/gta/cover/gta-2-gbc',
+        badge: 'GTA · GBC',
+        badgeColor: 'bg-pink-500/20 text-pink-300 border-pink-500/40',
+        isLocalRoute: true
+      },
+      {
+        id: 'gta-1-gbc',
+        name: 'Grand Theft Auto (GBC)',
+        desc: 'Game Boy Color · Fast Load',
+        category: 'gta',
+        special: ['gta', 'emulator'],
+        featured: false,
+        url: '/gta/play/gta-1-gbc',
+        cover: '/gta/cover/gta-1-gbc',
+        badge: 'GTA · GBC',
+        badgeColor: 'bg-amber-500/20 text-amber-300 border-amber-500/40',
+        isLocalRoute: true
+      },
+      {
+        id: 'roblox-webport',
+        name: 'Roblox (Web Port)',
+        desc: '1-Click Quick Log In & captcha bypass assistant',
+        category: 'featured',
+        featured: true,
+        url: 'https://www.roblox.com/home',
+        badge: 'Bypass Active',
+        badgeColor: 'bg-red-500/20 text-red-300 border-red-500/40',
+        isLocalRoute: false
+      }
+    ];
+
+    const PINNED_ID_SET = new Set(PINNED_GAMES.map(function(g) { return String(g.id); }));
+
+    const FALLBACK_GN_GAMES = [
+      { id: 868, name: 'Geometry Dash (GN Math)', url: '/gn-math/html/868-F3.html', cover: '/gn-math/covers/868.png', special: ['port'], featured: true },
+      { id: 785, name: 'Web Dashers (GN Math)', url: '/gn-math/html/785-upd3.html', cover: '/gn-math/covers/785.png', special: ['port'], featured: true },
+      { id: 1, name: 'OvO', url: '/gn-math/html/1-fix2.html', cover: '/gn-math/covers/1.png', special: [], featured: true },
+      { id: 2, name: 'OvO 2', url: '/gn-math/html/2-fix3.html', cover: '/gn-math/covers/2.png', special: [], featured: true },
+      { id: 3, name: 'OvO 3 Dimensions', url: '/gn-math/html/3-fix3.html', cover: '/gn-math/covers/3.png', special: [], featured: true },
+      { id: 4, name: 'Gladihoppers', url: '/gn-math/html/4-fix3.html', cover: '/gn-math/covers/4.png', special: [], featured: true },
+      { id: 5, name: 'Ice Dodo', url: '/gn-math/html/5-fix2.html', cover: '/gn-math/covers/5.png', special: [], featured: true },
+      { id: 6, name: 'Block Blast', url: '/gn-math/html/6-fix3.html', cover: '/gn-math/covers/6.png', special: [], featured: true },
+      { id: 7, name: 'Jetpack Joyride', url: '/gn-math/html/7-fix3.html', cover: '/gn-math/covers/7.png', special: [], featured: true },
+      { id: 8, name: 'Friday Night Funkin', url: '/gn-math/html/8-fix2.html', cover: '/gn-math/covers/8.png', special: ['fnf'], featured: true },
+      { id: 9, name: 'Sprunki', url: '/gn-math/html/9-fix2.html', cover: '/gn-math/covers/9.png', special: [], featured: true },
+      { id: 10, name: 'Temple Run 2', url: '/gn-math/html/10-fix2.html', cover: '/gn-math/covers/10.png', special: [], featured: true },
+      { id: 11, name: 'Stickman Hook', url: '/gn-math/html/11-fix2.html', cover: '/gn-math/covers/11.png', special: [], featured: true }
+    ];
+
+    const IS_STATIC_HOST = Boolean(window.__QX_STATIC_MODE__);
+
+    function adaptStaticCatalogEntry(item) {
+      if (!IS_STATIC_HOST || !item) return item;
+      const copy = Object.assign({}, item);
+      if (typeof copy.url === 'string') {
+        if (copy.url.indexOf('/gn-math/html/') === 0) {
+          const fname = decodeURIComponent(copy.url.slice('/gn-math/html/'.length));
+          copy.url = './gn-math-player.html?file=' + encodeURIComponent(fname);
+        } else if (copy.url.indexOf('/gta/play/') === 0) {
+          const slug = copy.url.slice('/gta/play/'.length);
+          copy.url = './gta-player.html?slug=' + encodeURIComponent(slug);
+        }
+      }
+      if (typeof copy.cover === 'string') {
+        if (copy.cover.indexOf('/gn-math/covers/') === 0) {
+          const cname = decodeURIComponent(copy.cover.slice('/gn-math/covers/'.length));
+          copy.cover = 'https://raw.githubusercontent.com/gn-math/covers/main/' + encodeURIComponent(cname);
+        } else if (copy.cover.indexOf('/gta/cover/') === 0) {
+          const slug = copy.cover.slice('/gta/cover/'.length);
+          copy.cover = './gta-covers/' + encodeURIComponent(slug) + '.svg';
+        }
+      }
+      if (typeof copy.url === 'string' && (copy.url.indexOf('./gn-math-player.html') === 0 || copy.url.indexOf('./gta-player.html') === 0)) {
+        copy.isLocalRoute = true;
+      }
+      return copy;
+    }
+
+    let allCatalogGames = PINNED_GAMES.map(adaptStaticCatalogEntry).concat(FALLBACK_GN_GAMES.map(normalizeZoneGame).map(adaptStaticCatalogEntry));
+    let currentCategory = 'all';
+    let currentLimit = 60;
+    let portalSessionId = '';
+    let activeChallenge = null;
+    let activeTwoStep = null;
+
+    window.__getPortalSid = function() {
+      return portalSessionId;
+    };
+
+    function normalizeZoneGame(z) {
+      const lower = (z.name || '').toLowerCase();
+      const isGd = lower.includes('geometry dash') || lower.includes('web dasher') || lower.includes('famidash');
+      const isGta = lower.includes('grand theft auto') || /gta/.test(lower);
+      return {
+        id: String(z.id),
+        name: z.name || 'Untitled Game',
+        desc: z.author ? 'By ' + z.author : 'GN Math Webport',
+        category: isGd ? 'gd' : (isGta ? 'gta' : ((z.special && z.special[0]) || 'gnmath')),
+        special: z.special || [],
+        featured: !!z.featured || isGd || isGta,
+        url: z.url,
+        cover: z.cover || '',
+        badge: isGd ? 'Geometry Dash' : (isGta ? 'GTA' : (z.special && z.special[0] ? z.special[0] : 'GN Math')),
+        badgeColor: isGd
+          ? 'bg-emerald-500/20 text-emerald-300 border-emerald-500/40'
+          : 'bg-amber-500/20 text-amber-300 border-amber-500/40',
+        isLocalRoute: typeof z.url === 'string' && (z.url.startsWith('/gn-math/') || z.url.startsWith('/gta/') || z.url.startsWith('./gn-math-player.html') || z.url.startsWith('./gta-player.html'))
+      };
+    }
+
+    function updateGdHacksToolbarVisibility(urlOrName) {
+      const btn = document.getElementById('gdHacksToolbarBtn');
+      if (!btn) return;
+      const s = String(urlOrName || '').toLowerCase();
+      const isGd = s.includes('gd-webport') || s.includes('web-dashers') || s.includes('868-f3') || s.includes('785-upd3') || s.includes('geometry dash') || s.includes('dasher');
+      if (isGd) btn.classList.remove('hidden');
+      else btn.classList.add('hidden');
+    }
+
+    function toggleGdHacksFromPortal() {
+      const frame = document.getElementById('proxyFrame');
+      if (!frame || !frame.contentWindow) return;
+      try {
+        frame.contentWindow.postMessage({ type: '__GD_TOGGLE_HACKS__' }, '*');
+        frame.contentWindow.focus();
+      } catch (_) {}
+    }
+
+    function launchGameEntry(game) {
+      lastMainTab = 'games';
+      reportPortalActivity('play', 'Played Game', game.name || game.id, game.category || 'game');
+      if (game.isLocalRoute) {
+        stopMovieSlideMedia();
+        hideProxyBlockedOverlay();
+        document.getElementById('viewGames').classList.add('hidden');
+        document.getElementById('viewMovies').classList.add('hidden');
+        document.getElementById('viewRoblox').classList.add('hidden');
+        document.getElementById('viewSurf').classList.add('hidden');
+        document.getElementById('viewCloak').classList.add('hidden');
+        document.getElementById('viewOwner').classList.add('hidden');
+        document.getElementById('viewBrowser').classList.remove('hidden');
+        const isGta = String(game.url || '').indexOf('/gta/') !== -1 || String(game.url || '').indexOf('gta-player.html') !== -1;
+        document.getElementById('browserUrlBar').value = game.name + (isGta ? ' · GTA Collection' : ' · GN Math');
+        updateGdHacksToolbarVisibility((game.url || '') + ' ' + (game.name || ''));
+        currentBrowserRawUrl = game.url;
+        currentBrowserFrameSrc = game.url;
+        document.getElementById('proxyFrame').src = game.url;
+      } else {
+        launchProxy(game.url, true);
+      }
+    }
+
+    function getFilteredGames() {
+      const search = document.getElementById('gameSearchInput').value.toLowerCase().trim();
+      return allCatalogGames.filter(function(g) {
+        let matchCat = true;
+        if (currentCategory === 'gd') {
+          matchCat = g.category === 'gd' || g.name.toLowerCase().includes('geometry dash') || g.name.toLowerCase().includes('dasher');
+        } else if (currentCategory === 'gta') {
+          matchCat = g.category === 'gta' || (g.special && g.special.indexOf('gta') >= 0) || g.name.toLowerCase().includes('grand theft auto');
+        } else if (currentCategory === 'featured') {
+          matchCat = !!g.featured;
+        } else if (currentCategory !== 'all') {
+          matchCat = g.category === currentCategory || (g.special && g.special.indexOf(currentCategory) >= 0);
+        }
+        const matchSearch = !search || g.name.toLowerCase().includes(search) || (g.desc && g.desc.toLowerCase().includes(search));
+        return matchCat && matchSearch;
+      });
+    }
+
+    function renderGames() {
+      const list = getFilteredGames();
+      const grid = document.getElementById('gamesGrid');
+      const loadMoreWrap = document.getElementById('loadMoreWrap');
+      const remainingEl = document.getElementById('remainingGamesCount');
+
+      grid.innerHTML = '';
+      const slice = list.slice(0, currentLimit);
+
+      slice.forEach(function(game) {
+        const card = document.createElement('div');
+        card.className = 'group bg-slate-900 border border-slate-800 hover:border-amber-500/50 rounded-2xl p-3 cursor-pointer transition transform hover:-translate-y-1 shadow-lg flex flex-col justify-between';
+        card.onclick = function() { launchGameEntry(game); };
+
+        const top = document.createElement('div');
+
+        const thumbWrap = document.createElement('div');
+        thumbWrap.className = 'w-full h-24 rounded-xl bg-slate-950 border border-slate-800/80 flex items-center justify-center overflow-hidden shadow-inner mb-2.5';
+        if (game.cover) {
+          const img = document.createElement('img');
+          img.src = game.cover;
+          img.alt = game.name;
+          img.loading = 'lazy';
+          img.className = 'w-full h-full object-cover group-hover:scale-105 transition';
+          img.onerror = function() {
+            thumbWrap.innerHTML = '<span class="text-xl font-black text-amber-400">' + (game.name || 'G').slice(0, 2).toUpperCase() + '</span>';
+          };
+          thumbWrap.appendChild(img);
+        } else {
+          const label = document.createElement('span');
+          label.className = 'text-xl font-black text-emerald-400';
+          label.textContent = game.id === 'roblox-webport' ? 'RBLX' : 'GD 2.2';
+          thumbWrap.appendChild(label);
+        }
+        top.appendChild(thumbWrap);
+
+        const badgeRow = document.createElement('div');
+        badgeRow.className = 'flex items-center gap-1.5 mb-1';
+        const badgeSpan = document.createElement('span');
+        badgeSpan.className = 'game-badge ' + game.badgeColor;
+        badgeSpan.textContent = game.badge;
+        badgeRow.appendChild(badgeSpan);
+        top.appendChild(badgeRow);
+
+        const titleEl = document.createElement('h4');
+        titleEl.className = 'font-bold text-xs sm:text-sm text-white group-hover:text-amber-400 transition truncate';
+        titleEl.textContent = game.name;
+        top.appendChild(titleEl);
+
+        const descEl = document.createElement('p');
+        descEl.className = 'text-[11px] text-slate-400 truncate mt-0.5';
+        descEl.textContent = game.desc;
+        top.appendChild(descEl);
+
+        const playBtn = document.createElement('button');
+        playBtn.className = 'mt-3 w-full py-1.5 bg-slate-800 hover:bg-amber-600 text-slate-300 hover:text-white rounded-lg text-[11px] font-bold transition flex items-center justify-center gap-1';
+        playBtn.innerHTML = '<i class="fa-solid fa-play text-[9px]"></i> Play';
+
+        card.appendChild(top);
+        card.appendChild(playBtn);
+        grid.appendChild(card);
+      });
+
+      const remaining = list.length - slice.length;
+      if (remaining > 0) {
+        loadMoreWrap.classList.remove('hidden');
+        remainingEl.textContent = String(remaining);
+      } else {
+        loadMoreWrap.classList.add('hidden');
+      }
+    }
+
+    function showMoreGames() {
+      currentLimit += 120;
+      renderGames();
+    }
+
+    let gameSearchLogTimer = null;
+    let lastLoggedGameSearch = '';
+    function flushGameSearchLog() {
+      clearTimeout(gameSearchLogTimer);
+      const el = document.getElementById('gameSearchInput');
+      const q = el ? el.value.trim() : '';
+      if (q.length >= 2 && q !== lastLoggedGameSearch) {
+        lastLoggedGameSearch = q;
+        reportPortalActivity('search', 'Searched Games', q, 'Category: ' + currentCategory);
+      }
+    }
+
+    function filterGames() {
+      currentLimit = 60;
+      renderGames();
+      const q = (document.getElementById('gameSearchInput').value || '').trim();
+      clearTimeout(gameSearchLogTimer);
+      if (q.length >= 2) {
+        gameSearchLogTimer = setTimeout(flushGameSearchLog, 400);
+      }
+    }
+
+    function setCategoryFilter(cat, btnEl) {
+      currentCategory = cat;
+      currentLimit = 60;
+      document.querySelectorAll('.cat-pill').forEach(function(btn) {
+        btn.className = 'cat-pill px-3 py-2 rounded-xl bg-slate-900 border border-slate-800 text-slate-400 hover:text-white transition whitespace-nowrap';
+      });
+      if (btnEl) {
+        btnEl.className = 'cat-pill px-3 py-2 rounded-xl bg-amber-600 text-white transition whitespace-nowrap';
+      }
+      renderGames();
+      if (cat && cat !== 'all') {
+        reportPortalActivity('tab', 'Filtered Game Category', cat, 'Games Catalog');
+      }
+    }
+
+    async function loadFullGnMathCatalog() {
+      try {
+        let rawList = [];
+        if (IS_STATIC_HOST) {
+          const res = await fetch('https://raw.githubusercontent.com/gn-math/assets/main/zones.json');
+          if (!res.ok) return;
+          const zonesJson = await res.json();
+          rawList = (Array.isArray(zonesJson) ? zonesJson : [])
+            .filter(function(z) { return z && z.id !== -1 && z.url && z.url.indexOf('discord.gg') === -1; })
+            .map(function(z) {
+              const u = String(z.url || '').startsWith('{HTML_URL}/')
+                ? './gn-math-player.html?file=' + encodeURIComponent(z.url.slice('{HTML_URL}/'.length))
+                : z.url;
+              const c = z.cover && String(z.cover).startsWith('{COVER_URL}/')
+                ? 'https://raw.githubusercontent.com/gn-math/covers/main/' + encodeURIComponent(z.cover.slice('{COVER_URL}/'.length))
+                : z.cover;
+              return { id: z.id, name: z.name, url: u, cover: c, author: z.author, special: z.special || [], featured: !!z.featured };
+            });
+        } else {
+          const res = await fetch('/api/gn-math/zones');
+          if (!res.ok) return;
+          const data = await res.json();
+          rawList = Array.isArray(data.zones) ? data.zones : [];
+        }
+        if (rawList.length > 0) {
+          const dedupedZones = rawList.filter(function(z) {
+            return !PINNED_ID_SET.has(String(z.id));
+          });
+          allCatalogGames = PINNED_GAMES.map(adaptStaticCatalogEntry).concat(dedupedZones.map(normalizeZoneGame).map(adaptStaticCatalogEntry));
+          document.getElementById('totalGameCount').textContent = String(allCatalogGames.length);
+          renderGames();
+        }
+      } catch {
+        document.getElementById('totalGameCount').textContent = String(allCatalogGames.length);
+      }
+    }
+
+    let lastMainTab = 'games';
+    let currentMovieDeck = 'all';
+    let currentSlideIndex = 0;
+    let currentCarouselIndex = 0;
+    let carouselAutoEnabled = true;
+    let carouselHovered = false;
+    let carouselIntervalId = null;
+    let movieTrailerPlaying = false;
+    let movieGridMode = false;
+    let movieAutoplayTimer = null;
+
+    const POSTER_ART_BY_ID = {
+      'tubi-beekeeper': './assets/images/poster_tubi_beekeeper_1796254707834.jpg',
+      'tubi-kong': './assets/images/poster_tubi_kong_1796254708453.jpg',
+      'disney-inside-out-2': './assets/images/poster_disney_emotions_1796254708759.jpg',
+      'hulu-prey': './assets/images/poster_hulu_prey_1796254709466.jpg',
+      'hulu-alien-romulus': './assets/images/poster_hulu_station_1796254709431.jpg'
+    };
+
+    const DECK_META = {
+      tubi: {
+        name: 'Tubi',
+        access: 'Free Ad-Supported Stream · No Login Required',
+        accentText: 'text-amber-300',
+        btnBg: 'bg-amber-600 hover:bg-amber-500 text-white',
+        backdrop: './assets/images/slides_tubi_backdrop_1796254449140.jpg',
+        fallbackGrad: 'from-amber-950/90 via-slate-900 to-slate-950',
+        svgColors: ['#d97706', '#f59e0b', '#1e293b']
+      },
+      disney: {
+        name: 'Disney+',
+        access: 'Disney+ Catalog · Trailer Inline + Official Launch',
+        accentText: 'text-sky-300',
+        btnBg: 'bg-sky-600 hover:bg-sky-500 text-white',
+        backdrop: './assets/images/slides_disney_backdrop_1796254449457.jpg',
+        fallbackGrad: 'from-sky-950/90 via-slate-900 to-slate-950',
+        svgColors: ['#0284c7', '#38bdf8', '#0f172a']
+      },
+      hulu: {
+        name: 'Hulu',
+        access: 'Hulu Originals & Films · Trailer Inline + Official Launch',
+        accentText: 'text-emerald-300',
+        btnBg: 'bg-emerald-600 hover:bg-emerald-500 text-slate-950',
+        backdrop: './assets/images/slides_hulu_backdrop_1796254450481.jpg',
+        fallbackGrad: 'from-emerald-950/90 via-slate-900 to-slate-950',
+        svgColors: ['#059669', '#34d399', '#09090b']
+      }
+    };
+
+    const MOVIE_SLIDES = [
+      {
+        id: 'tubi-beekeeper',
+        deck: 'tubi',
+        title: 'The Beekeeper',
+        year: '2024',
+        runtime: '105 min',
+        rating: 'R',
+        genre: 'Action / Thriller',
+        director: 'David Ayer',
+        cast: 'Jason Statham, Emmy Raver-Lampman, Josh Hutcherson',
+        synopsis: 'A former operative from a covert organization returns to action in a relentless campaign after someone close to him is targeted by a phishing cartel.',
+        watchUrl: 'https://tubitv.com/movies/100052519/the-beekeeper',
+        watchLabel: 'Watch Free on Tubi',
+        trailerId: 'SzINZZ6iqxY',
+        notes: 'Streaming free with ads on Tubi. Click Watch Free on Tubi to open inside the portal browser, or play the trailer directly on this slide.'
+      },
+      {
+        id: 'tubi-kong',
+        deck: 'tubi',
+        title: 'Kong: Skull Island',
+        year: '2017',
+        runtime: '118 min',
+        rating: 'PG-13',
+        genre: 'Action / Adventure',
+        director: 'Jordan Vogt-Roberts',
+        cast: 'Tom Hiddleston, Samuel L. Jackson, Brie Larson',
+        synopsis: 'Scientists, soldiers, and explorers chart an isolated Pacific island only to discover it is ruled by the colossal guardian Kong and prehistoric titans.',
+        watchUrl: 'https://tubitv.com/movies/100025912/kong-skull-island',
+        watchLabel: 'Watch Free on Tubi',
+        trailerId: '44LdLqgOpjo',
+        notes: 'MonsterVerse spectacle streaming free on Tubi without a paid subscription.'
+      },
+      {
+        id: 'tubi-central-intel',
+        deck: 'tubi',
+        title: 'Central Intelligence',
+        year: '2016',
+        runtime: '107 min',
+        rating: 'PG-13',
+        genre: 'Action / Comedy',
+        director: 'Rawson Marshall Thurber',
+        cast: 'Dwayne Johnson, Kevin Hart, Amy Ryan',
+        synopsis: 'After reconnecting with an awkward high-school acquaintance now turned lethal CIA agent, an accountant is pulled into high-stakes international espionage.',
+        watchUrl: 'https://tubitv.com/movies/694398/central-intelligence',
+        watchLabel: 'Watch Free on Tubi',
+        trailerId: 'MxEw3elSJ8M',
+        notes: 'Buddy action-comedy available to stream free on Tubi.'
+      },
+      {
+        id: 'tubi-fifth-element',
+        deck: 'tubi',
+        title: 'The Fifth Element',
+        year: '1997',
+        runtime: '126 min',
+        rating: 'PG-13',
+        genre: 'Sci-Fi / Action',
+        director: 'Luc Besson',
+        cast: 'Bruce Willis, Milla Jovovich, Gary Oldman',
+        synopsis: 'In 2263 New York, a cabbie becomes humanity’s unlikely ally when a cosmic force threatens Earth and a mysterious fifth element falls into his cab.',
+        watchUrl: 'https://tubitv.com/movies/670407/the-fifth-element',
+        watchLabel: 'Watch Free on Tubi',
+        trailerId: 'aB-AUTGqUCU',
+        notes: 'Iconic sci-fi adventure streaming free on Tubi.'
+      },
+      {
+        id: 'tubi-2012',
+        deck: 'tubi',
+        title: '2012',
+        year: '2009',
+        runtime: '158 min',
+        rating: 'PG-13',
+        genre: 'Sci-Fi / Disaster',
+        director: 'Roland Emmerich',
+        cast: 'John Cusack, Chiwetel Ejiofor, Amanda Peet',
+        synopsis: 'As unprecedented geological upheaval reshapes continents around the globe, a father fights to reach secret evacuation arks in the Himalayas.',
+        watchUrl: 'https://tubitv.com/movies/100002888/2012',
+        watchLabel: 'Watch Free on Tubi',
+        trailerId: 'ce0N3TEcFw0',
+        notes: 'Full disaster blockbuster available free with ads on Tubi.'
+      },
+      {
+        id: 'tubi-mag-seven',
+        deck: 'tubi',
+        title: 'The Magnificent Seven',
+        year: '2016',
+        runtime: '133 min',
+        rating: 'PG-13',
+        genre: 'Western / Action',
+        director: 'Antoine Fuqua',
+        cast: 'Denzel Washington, Chris Pratt, Ethan Hawke',
+        synopsis: 'Seven outlaws, bounty hunters, gamblers, and hired guns unite to defend the frontier town of Rose Creek against a ruthless industrialist.',
+        watchUrl: 'https://tubitv.com/movies/100057731/the-magnificent-seven',
+        watchLabel: 'Watch Free on Tubi',
+        trailerId: 'q-RBA0xoaWU',
+        notes: 'Streaming free on Tubi via the unblocked portal browser.'
+      },
+      {
+        id: 'disney-inside-out-2',
+        deck: 'disney',
+        title: 'Inside Out 2',
+        year: '2024',
+        runtime: '96 min',
+        rating: 'PG',
+        genre: 'Animation / Family',
+        director: 'Kelsey Mann',
+        cast: 'Amy Poehler, Maya Hawke, Kensington Tallman',
+        synopsis: 'Headquarters undergoes a sudden demolition as Riley enters high school and Joy, Sadness, Anger, Fear, and Disgust meet new emotion Anxiety.',
+        watchUrl: 'https://www.disneyplus.com/browse/movies',
+        watchLabel: 'Open Disney+',
+        trailerId: 'LEjhY15eCx0',
+        notes: 'Disney+ Pixar feature. Play the official trailer inline on this slide or open Disney+ (subscriber sign-in required for full film playback).'
+      },
+      {
+        id: 'disney-deadpool-wolverine',
+        deck: 'disney',
+        title: 'Deadpool & Wolverine',
+        year: '2024',
+        runtime: '128 min',
+        rating: 'R',
+        genre: 'Action / Comedy',
+        director: 'Shawn Levy',
+        cast: 'Ryan Reynolds, Hugh Jackman, Emma Corrin',
+        synopsis: 'When the Time Variance Authority threatens his universe, Wade Wilson teams up with a reluctant Wolverine from an alternate timeline.',
+        watchUrl: 'https://www.disneyplus.com/browse/movies',
+        watchLabel: 'Open Disney+',
+        trailerId: '73_1biulkYk',
+        notes: 'Streaming exclusively on Disney+. Official trailer embedded directly on this slide.'
+      },
+      {
+        id: 'disney-moana-2',
+        deck: 'disney',
+        title: 'Moana 2',
+        year: '2024',
+        runtime: '100 min',
+        rating: 'PG',
+        genre: 'Animation / Musical',
+        director: 'David Derrick Jr.',
+        cast: 'Auliʻi Cravalho, Dwayne Johnson, Hualālai Chung',
+        synopsis: 'After an unexpected call from her wayfinding ancestors, Moana journeys across the distant seas of Oceania alongside Maui and a new crew.',
+        watchUrl: 'https://www.disneyplus.com/browse/movies',
+        watchLabel: 'Open Disney+',
+        trailerId: 'hDZ7y8RP5HE',
+        notes: 'Animated adventure on Disney+. Watch the official trailer inline or launch Disney+.'
+      },
+      {
+        id: 'disney-encanto',
+        deck: 'disney',
+        title: 'Encanto',
+        year: '2021',
+        runtime: '102 min',
+        rating: 'PG',
+        genre: 'Animation / Musical',
+        director: 'Jared Bush, Byron Howard',
+        cast: 'Stephanie Beatriz, María Cecilia Botero, John Leguizamo',
+        synopsis: 'In a magical Colombian mountain enclave, the only member of the Madrigal family without a gift becomes their last hope when the magic fades.',
+        watchUrl: 'https://www.disneyplus.com/browse/movies',
+        watchLabel: 'Open Disney+',
+        trailerId: 'CaimKeDcudo',
+        notes: 'Academy Award-winning animated musical on Disney+.'
+      },
+      {
+        id: 'disney-elemental',
+        deck: 'disney',
+        title: 'Elemental',
+        year: '2023',
+        runtime: '101 min',
+        rating: 'PG',
+        genre: 'Animation / Romance',
+        director: 'Peter Sohn',
+        cast: 'Leah Lewis, Mamoudou Athie, Ronnie del Carmen',
+        synopsis: 'In Element City where fire, water, land, and air residents coexist, fiery Ember discovers how much she shares with easygoing Wade.',
+        watchUrl: 'https://www.disneyplus.com/browse/movies',
+        watchLabel: 'Open Disney+',
+        trailerId: 'hXzcyx9V0xw',
+        notes: 'Pixar animated feature available on Disney+.'
+      },
+      {
+        id: 'disney-gotg-3',
+        deck: 'disney',
+        title: 'Guardians of the Galaxy Vol. 3',
+        year: '2023',
+        runtime: '150 min',
+        rating: 'PG-13',
+        genre: 'Sci-Fi / Action',
+        director: 'James Gunn',
+        cast: 'Chris Pratt, Zoe Saldaña, Dave Bautista, Karen Gillan',
+        synopsis: 'Reeling from loss on Knowhere, Peter Quill rallies the Guardians for a high-stakes mission to save Rocket’s life against his creator.',
+        watchUrl: 'https://www.disneyplus.com/browse/movies',
+        watchLabel: 'Open Disney+',
+        trailerId: 'u3V5KDHRQvk',
+        notes: 'Marvel Studios space trilogy finale on Disney+.'
+      },
+      {
+        id: 'hulu-prey',
+        deck: 'hulu',
+        title: 'Prey',
+        year: '2022',
+        runtime: '100 min',
+        rating: 'R',
+        genre: 'Sci-Fi / Action',
+        director: 'Dan Trachtenberg',
+        cast: 'Amber Midthunder, Dakota Beavers, Dane DiLiegro',
+        synopsis: 'Set in the Comanche Nation in 1719, a fierce young tracker tests her skills against an advanced extraterrestrial predator stalking the plains.',
+        watchUrl: 'https://www.hulu.com/hub/movies',
+        watchLabel: 'Open Hulu',
+        trailerId: 'WhD3xAIZzeg',
+        notes: 'Hulu Original film. Play the official Hulu trailer on this slide or launch Hulu (active subscription required).'
+      },
+      {
+        id: 'hulu-palm-springs',
+        deck: 'hulu',
+        title: 'Palm Springs',
+        year: '2020',
+        runtime: '90 min',
+        rating: 'R',
+        genre: 'Comedy / Sci-Fi',
+        director: 'Max Barbakow',
+        cast: 'Andy Samberg, Cristin Milioti, J.K. Simmons',
+        synopsis: 'A chance encounter at a desert wedding traps carefree Nyles and cynical Sarah in a shared time loop forcing them to rethink every tomorrow.',
+        watchUrl: 'https://www.hulu.com/hub/movies',
+        watchLabel: 'Open Hulu',
+        trailerId: 'CpBLtXduh_k',
+        notes: 'Acclaimed Hulu Original sci-fi romantic comedy.'
+      },
+      {
+        id: 'hulu-alien-romulus',
+        deck: 'hulu',
+        title: 'Alien: Romulus',
+        year: '2024',
+        runtime: '119 min',
+        rating: 'R',
+        genre: 'Sci-Fi / Horror',
+        director: 'Fede Álvarez',
+        cast: 'Cailee Spaeny, David Jonsson, Archie Renaux',
+        synopsis: 'While scavenging the derelict Renaissance space station, young colonists confront the deadliest lifeform in deep space.',
+        watchUrl: 'https://www.hulu.com/hub/movies',
+        watchLabel: 'Open Hulu',
+        trailerId: 'OzY2r2JXsDM',
+        notes: '20th Century Studios sci-fi thriller streaming on Hulu.'
+      },
+      {
+        id: 'hulu-poor-things',
+        deck: 'hulu',
+        title: 'Poor Things',
+        year: '2023',
+        runtime: '141 min',
+        rating: 'R',
+        genre: 'Sci-Fi / Dark Comedy',
+        director: 'Yorgos Lanthimos',
+        cast: 'Emma Stone, Mark Ruffalo, Willem Dafoe',
+        synopsis: 'Brought back to life by an unorthodox scientist, curious Bella Baxter embarks on an extraordinary voyage across continents in search of freedom.',
+        watchUrl: 'https://www.hulu.com/hub/movies',
+        watchLabel: 'Open Hulu',
+        trailerId: 'RlbR5N6veqw',
+        notes: 'Searchlight Pictures Oscar winner streaming on Hulu.'
+      },
+      {
+        id: 'hulu-no-one-will-save-you',
+        deck: 'hulu',
+        title: 'No One Will Save You',
+        year: '2023',
+        runtime: '93 min',
+        rating: 'PG-13',
+        genre: 'Sci-Fi / Thriller',
+        director: 'Brian Duffield',
+        cast: 'Kaitlyn Dever',
+        synopsis: 'A creative, isolated young woman must outwit terrifying extraterrestrial intruders who descend upon her quiet rural home after midnight.',
+        watchUrl: 'https://www.hulu.com/hub/movies',
+        watchLabel: 'Open Hulu',
+        trailerId: 'IcA02w6rm44',
+        notes: 'Dialogue-minimal Hulu Original sci-fi thriller.'
+      },
+      {
+        id: 'hulu-south-park',
+        deck: 'hulu',
+        title: 'South Park: Bigger, Longer & Uncut',
+        year: '1999',
+        runtime: '81 min',
+        rating: 'R',
+        genre: 'Animation / Comedy',
+        director: 'Trey Parker',
+        cast: 'Trey Parker, Matt Stone, Mary Kay Bergman',
+        synopsis: 'When Stan and his friends sneak into an R-rated Canadian movie, they start swearing profusely, sparking a war between the US and Canada.',
+        watchUrl: 'https://www.hulu.com/hub/movies',
+        watchLabel: 'Open Hulu',
+        trailerId: '1j_H9rK-150',
+        notes: 'Classic animated comedy movie streaming on Hulu & Paramount+.'
+      },
+      {
+        id: 'tubi-hershey',
+        deck: 'tubi',
+        title: 'Hershey: The Chocolate King',
+        year: '2021',
+        runtime: '88 min',
+        rating: 'PG',
+        genre: 'Documentary / Biography',
+        director: 'Mark Daniels',
+        cast: 'Milton Hershey archival biographies',
+        synopsis: 'The inspiring true story of Milton Hershey, who built an industrial empire and founded an extraordinary philanthropic town for orphaned children.',
+        watchUrl: 'https://tubitv.com/movies/100052519/documentary',
+        watchLabel: 'Watch Free on Tubi',
+        trailerId: 'dQw4w9WgXcQ',
+        notes: 'Biographical documentary streaming free on Tubi.'
+      },
+      {
+        id: 'disney-hercules',
+        deck: 'disney',
+        title: 'Hercules',
+        year: '1997',
+        runtime: '93 min',
+        rating: 'G',
+        genre: 'Animation / Family',
+        director: 'Ron Clements, John Musker',
+        cast: 'Tate Donovan, Danny DeVito, James Woods',
+        synopsis: 'The son of the Greek gods Zeus and Hera is stripped of his immortality as a newborn baby and must become a true hero to reclaim his godhood.',
+        watchUrl: 'https://www.disneyplus.com/browse/movies',
+        watchLabel: 'Open Disney+',
+        trailerId: 'G1p0v7_XhQU',
+        notes: 'Classic Disney animated feature streaming on Disney+.'
+      }
+    ];
+
+    function buildPosterArtworkHtml(item, meta, compact) {
+      const localPoster = POSTER_ART_BY_ID[item.id];
+      if (localPoster) {
+        return '<img src="' + escHtml(localPoster) + '" alt="' + escHtml(item.title) + ' poster" referrerpolicy="no-referrer" onerror="hideBrokenSlideImg(this)" class="w-full h-full object-cover">';
+      }
+      const c1 = meta.svgColors[0];
+      const c2 = meta.svgColors[1];
+      const c3 = meta.svgColors[2];
+      const gradId = 'pgrad_' + item.id.replace(/[^a-z0-9]/gi, '_');
+      const fontSz = compact ? '13' : '22';
+      return '<svg viewBox="0 0 300 400" xmlns="http://www.w3.org/2000/svg" class="w-full h-full block">' +
+        '<defs><linearGradient id="' + gradId + '" x1="0" y1="0" x2="1" y2="1">' +
+        '<stop offset="0%" stop-color="' + c1 + '" stop-opacity="0.72"/>' +
+        '<stop offset="55%" stop-color="' + c3 + '"/>' +
+        '<stop offset="100%" stop-color="#020617"/>' +
+        '</linearGradient></defs>' +
+        '<rect width="300" height="400" fill="url(#' + gradId + ')"/>' +
+        '<circle cx="150" cy="145" r="88" fill="none" stroke="' + c2 + '" stroke-opacity="0.35" stroke-width="1.5"/>' +
+        '<circle cx="150" cy="145" r="56" fill="none" stroke="' + c2 + '" stroke-opacity="0.25" stroke-width="1"/>' +
+        '<path d="M40 315 L260 315" stroke="' + c2 + '" stroke-opacity="0.35" stroke-width="1"/>' +
+        '<text x="150" y="150" text-anchor="middle" fill="#f8fafc" font-family="Outfit, sans-serif" font-weight="800" font-size="' + fontSz + '">' + escHtml(item.year) + '</text>' +
+        '<text x="150" y="176" text-anchor="middle" fill="' + c2 + '" font-family="JetBrains Mono, monospace" font-size="11" letter-spacing="2">' + escHtml(meta.name.toUpperCase()) + '</text>' +
+        '<text x="150" y="348" text-anchor="middle" fill="#e2e8f0" font-family="Plus Jakarta Sans, sans-serif" font-weight="600" font-size="12">' + escHtml(item.genre) + '</text>' +
+      '</svg>';
+    }
+
+    function getFilteredMovieSlides() {
+      const searchEl = document.getElementById('movieSlideSearch');
+      const q = searchEl ? searchEl.value.toLowerCase().trim() : '';
+      return MOVIE_SLIDES.filter(function(s) {
+        if (currentMovieDeck !== 'all' && s.deck !== currentMovieDeck) return false;
+        if (!q) return true;
+        return (
+          s.title.toLowerCase().indexOf(q) !== -1 ||
+          s.genre.toLowerCase().indexOf(q) !== -1 ||
+          s.director.toLowerCase().indexOf(q) !== -1 ||
+          s.cast.toLowerCase().indexOf(q) !== -1 ||
+          s.deck.toLowerCase().indexOf(q) !== -1
+        );
+      });
+    }
+
+    function setCarouselHovered(hovered) {
+      carouselHovered = Boolean(hovered);
+    }
+
+    function startCarouselTimer() {
+      if (carouselIntervalId) clearInterval(carouselIntervalId);
+      if (!carouselAutoEnabled) return;
+      carouselIntervalId = setInterval(function() {
+        const viewEl = document.getElementById('viewMovies');
+        if (!viewEl || viewEl.classList.contains('hidden')) return;
+        if (carouselHovered || movieTrailerPlaying) return;
+        nextCarouselSlide();
+      }, 4800);
+    }
+
+    function stopMovieSlideMedia() {
+      movieTrailerPlaying = false;
+      if (carouselIntervalId) {
+        clearInterval(carouselIntervalId);
+        carouselIntervalId = null;
+      }
+      if (movieAutoplayTimer) {
+        clearInterval(movieAutoplayTimer);
+        movieAutoplayTimer = null;
+        const lbl = document.getElementById('movieAutoplayLabel');
+        const icon = document.getElementById('movieAutoplayIcon');
+        const btn = document.getElementById('movieAutoplayBtn');
+        if (lbl) lbl.textContent = 'Auto-Advance';
+        if (icon) icon.className = 'fa-solid fa-clock';
+        if (btn) btn.className = 'px-3 py-2 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-200 text-xs font-medium border border-slate-700 transition flex items-center gap-1.5 whitespace-nowrap shrink-0';
+      }
+    }
+
+    function setMovieDeck(deck) {
+      currentMovieDeck = deck;
+      currentSlideIndex = 0;
+      currentCarouselIndex = 0;
+      movieTrailerPlaying = false;
+      const map = { all: 'deckBtnAll', tubi: 'deckBtnTubi', disney: 'deckBtnDisney', hulu: 'deckBtnHulu' };
+      Object.keys(map).forEach(function(k) {
+        const el = document.getElementById(map[k]);
+        if (!el) return;
+        el.setAttribute('aria-selected', k === deck ? 'true' : 'false');
+        el.className = k === deck
+          ? 'px-3 py-1.5 rounded-md bg-amber-600 text-white transition whitespace-nowrap shrink-0'
+          : 'px-3 py-1.5 rounded-md text-slate-400 hover:text-white transition whitespace-nowrap shrink-0';
+      });
+      renderMovieCarousel();
+      renderMovieSlides();
+      reportPortalActivity('movie', 'Selected Streaming Deck', deck, 'Movies Slides');
+    }
+
+    let movieSearchLogTimer = null;
+    let lastLoggedMovieSearch = '';
+    function flushMovieSearchLog() {
+      clearTimeout(movieSearchLogTimer);
+      const searchEl = document.getElementById('movieSlideSearch');
+      const q = searchEl ? searchEl.value.trim() : '';
+      if (q.length >= 2 && q !== lastLoggedMovieSearch) {
+        lastLoggedMovieSearch = q;
+        reportPortalActivity('search', 'Searched Movies', q, 'Deck: ' + currentMovieDeck);
+      }
+    }
+
+    function filterMovieSlides() {
+      currentSlideIndex = 0;
+      currentCarouselIndex = 0;
+      movieTrailerPlaying = false;
+      renderMovieCarousel();
+      renderMovieSlides();
+      const searchEl = document.getElementById('movieSlideSearch');
+      const q = searchEl ? searchEl.value.trim() : '';
+      clearTimeout(movieSearchLogTimer);
+      if (q.length >= 2) {
+        movieSearchLogTimer = setTimeout(flushMovieSearchLog, 400);
+      }
+    }
+
+    function goToCarouselSlide(idx) {
+      const list = getFilteredMovieSlides();
+      if (list.length === 0) return;
+      currentCarouselIndex = ((idx % list.length) + list.length) % list.length;
+      updateCarouselPosition();
+    }
+
+    function prevCarouselSlide() {
+      goToCarouselSlide(currentCarouselIndex - 1);
+    }
+
+    function nextCarouselSlide() {
+      goToCarouselSlide(currentCarouselIndex + 1);
+    }
+
+    function toggleCarouselAuto() {
+      carouselAutoEnabled = !carouselAutoEnabled;
+      const lbl = document.getElementById('carouselAutoLabel');
+      const icon = document.getElementById('carouselAutoIcon');
+      const btn = document.getElementById('carouselAutoBtn');
+      if (carouselAutoEnabled) {
+        if (lbl) lbl.textContent = 'Slideshow On';
+        if (icon) icon.className = 'fa-solid fa-pause text-[10px]';
+        if (btn) btn.className = 'px-3 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-200 text-xs font-medium border border-slate-700 transition flex items-center gap-1.5 whitespace-nowrap shrink-0';
+        startCarouselTimer();
+      } else {
+        if (lbl) lbl.textContent = 'Slideshow Off';
+        if (icon) icon.className = 'fa-solid fa-play text-[10px]';
+        if (btn) btn.className = 'px-3 py-1.5 rounded-lg bg-slate-900 hover:bg-slate-800 text-slate-400 text-xs font-medium border border-slate-800 transition flex items-center gap-1.5 whitespace-nowrap shrink-0';
+        if (carouselIntervalId) {
+          clearInterval(carouselIntervalId);
+          carouselIntervalId = null;
+        }
+      }
+    }
+
+    function updateCarouselPosition() {
+      const list = getFilteredMovieSlides();
+      const track = document.getElementById('featuredCarouselTrack');
+      const counter = document.getElementById('carouselCounterText');
+      if (track) {
+        track.style.transform = 'translateX(-' + (currentCarouselIndex * 100) + '%)';
+      }
+      if (counter) {
+        counter.textContent = list.length > 0
+          ? String(currentCarouselIndex + 1).padStart(2, '0') + ' / ' + String(list.length).padStart(2, '0')
+          : '00 / 00';
+      }
+      document.querySelectorAll('.carousel-ind-btn').forEach(function(btn, i) {
+        btn.className = i === currentCarouselIndex
+          ? 'carousel-ind-btn flex items-center gap-2 px-2.5 py-1.5 rounded-lg bg-slate-800 border border-amber-500/80 text-white text-xs shrink-0 transition'
+          : 'carousel-ind-btn flex items-center gap-2 px-2.5 py-1.5 rounded-lg bg-slate-900/70 border border-slate-800 hover:border-slate-700 text-slate-400 hover:text-slate-200 text-xs shrink-0 transition';
+      });
+    }
+
+    function playCarouselTrailer(idx) {
+      selectMovieSlide(idx);
+      movieTrailerPlaying = true;
+      renderMovieSlides();
+      const list = getFilteredMovieSlides();
+      const slide = list[idx];
+      if (slide) reportPortalActivity('movie', 'Watched Movie Trailer', slide.title, slide.deck);
+      const stage = document.getElementById('moviesSlidePresenterStage');
+      if (stage && stage.scrollIntoView) stage.scrollIntoView({ behavior: 'smooth', block: 'center' });
+    }
+
+    function watchCarouselTitle(idx) {
+      const list = getFilteredMovieSlides();
+      const item = list[idx];
+      if (item && item.watchUrl) {
+        reportPortalActivity('movie', 'Opened Movie Stream', item.title, item.deck);
+        launchProxy(item.watchUrl, true);
+      }
+    }
+
+    function syncCarouselToDeck(idx) {
+      selectMovieSlide(idx);
+      const stage = document.getElementById('moviesSlidePresenterStage');
+      if (stage && stage.scrollIntoView) stage.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+    }
+
+    function renderMovieCarousel() {
+      const list = getFilteredMovieSlides();
+      const track = document.getElementById('featuredCarouselTrack');
+      const indicators = document.getElementById('featuredCarouselIndicators');
+      const heading = document.getElementById('carouselPlatformHeading');
+      const sub = document.getElementById('carouselPlatformSub');
+      if (!track || !indicators) return;
+
+      const deckLabels = {
+        all: ['Featured Across Streaming', 'Tubi, Disney+ & Hulu Poster & Description Slideshow'],
+        tubi: ['Featured on Tubi', 'Free Ad-Supported Posters & Descriptions'],
+        disney: ['Featured on Disney+', 'Disney+ Catalog Posters & Descriptions'],
+        hulu: ['Featured on Hulu', 'Hulu Originals & Movies Posters & Descriptions']
+      };
+      const labelPair = deckLabels[currentMovieDeck] || deckLabels.all;
+      if (heading) heading.textContent = labelPair[0];
+      if (sub) sub.textContent = labelPair[1];
+
+      if (list.length === 0) {
+        track.innerHTML = '<div class="w-full shrink-0 p-10 text-center text-slate-400 text-sm">No featured movies match this filter.</div>';
+        indicators.innerHTML = '';
+        updateCarouselPosition();
+        return;
+      }
+
+      if (currentCarouselIndex >= list.length) currentCarouselIndex = 0;
+
+      track.innerHTML = '';
+      indicators.innerHTML = '';
+
+      list.forEach(function(item, idx) {
+        const meta = DECK_META[item.deck];
+        const slideEl = document.createElement('div');
+        slideEl.className = 'w-full shrink-0 p-5 sm:p-8 bg-gradient-to-br ' + meta.fallbackGrad;
+
+        slideEl.innerHTML =
+          '<div class="grid grid-cols-1 md:grid-cols-12 gap-6 items-stretch">' +
+            '<div class="md:col-span-4 lg:col-span-3 flex justify-center md:justify-start">' +
+              '<button type="button" onclick="syncCarouselToDeck(' + idx + ')" class="group relative aspect-[3/4] w-48 sm:w-56 md:w-full max-w-[240px] rounded-xl overflow-hidden border border-slate-700/80 shadow-2xl bg-slate-950 text-left focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-amber-500">' +
+                buildPosterArtworkHtml(item, meta, false) +
+                '<div class="absolute inset-x-0 bottom-0 bg-gradient-to-t from-slate-950 via-slate-950/75 to-transparent p-3 flex items-center justify-between text-[11px] text-slate-200">' +
+                  '<span class="' + meta.accentText + ' font-semibold">' + escHtml(meta.name) + '</span>' +
+                  '<span class="font-slides-mono">' + escHtml(item.rating) + '</span>' +
+                '</div>' +
+              '</button>' +
+            '</div>' +
+            '<div class="md:col-span-8 lg:col-span-9 flex flex-col justify-between gap-4 py-1">' +
+              '<div class="space-y-3">' +
+                '<div class="text-xs text-slate-300 flex flex-wrap items-center gap-2">' +
+                  '<span class="' + meta.accentText + ' font-semibold">Featured on ' + escHtml(meta.name) + '</span>' +
+                  '<span aria-hidden="true" class="text-slate-600">·</span>' +
+                  '<span>' + escHtml(item.year) + '</span>' +
+                  '<span aria-hidden="true" class="text-slate-600">·</span>' +
+                  '<span>' + escHtml(item.genre) + '</span>' +
+                  '<span aria-hidden="true" class="text-slate-600">·</span>' +
+                  '<span>' + escHtml(item.runtime) + '</span>' +
+                '</div>' +
+                '<h3 class="font-slides-display text-2xl sm:text-4xl font-extrabold text-white tracking-tight leading-tight" style="text-wrap: balance;">' + escHtml(item.title) + '</h3>' +
+                '<p class="text-sm sm:text-base text-slate-200 leading-relaxed max-w-2xl">' + escHtml(item.synopsis) + '</p>' +
+                '<div class="text-xs text-slate-400">Directed by <span class="text-slate-200 font-medium">' + escHtml(item.director) + '</span> <span aria-hidden="true" class="mx-1.5 text-slate-600">·</span> Starring <span class="text-slate-200 font-medium">' + escHtml(item.cast) + '</span></div>' +
+              '</div>' +
+              '<div class="flex flex-wrap items-center gap-3 pt-2 border-t border-white/10">' +
+                '<button type="button" onclick="playCarouselTrailer(' + idx + ')" class="px-5 py-2.5 rounded-lg bg-slate-100 hover:bg-white text-slate-950 text-xs font-bold transition flex items-center gap-2 whitespace-nowrap shrink-0">' +
+                  '<i class="fa-solid fa-play"></i>' +
+                  '<span>Play Trailer</span>' +
+                '</button>' +
+                '<button type="button" onclick="watchCarouselTitle(' + idx + ')" class="px-5 py-2.5 rounded-lg ' + meta.btnBg + ' text-xs font-bold transition flex items-center gap-2 whitespace-nowrap shrink-0">' +
+                  '<i class="fa-solid fa-tv"></i>' +
+                  '<span>' + escHtml(item.watchLabel) + '</span>' +
+                '</button>' +
+                '<button type="button" onclick="syncCarouselToDeck(' + idx + ')" class="px-4 py-2.5 rounded-lg bg-slate-800/90 hover:bg-slate-700 text-slate-200 text-xs font-medium border border-slate-700 transition flex items-center gap-1.5 whitespace-nowrap shrink-0">' +
+                  '<i class="fa-solid fa-layer-group"></i>' +
+                  '<span>View in Slide Deck</span>' +
+                '</button>' +
+              '</div>' +
+            '</div>' +
+          '</div>';
+
+        track.appendChild(slideEl);
+
+        const indBtn = document.createElement('button');
+        indBtn.type = 'button';
+        indBtn.onclick = function() { goToCarouselSlide(idx); };
+        indBtn.innerHTML =
+          '<span class="font-slides-mono text-[10px] text-slate-400">' + String(idx + 1).padStart(2, '0') + '</span>' +
+          '<span class="truncate max-w-[130px] font-medium">' + escHtml(item.title) + '</span>';
+        indicators.appendChild(indBtn);
+      });
+
+      updateCarouselPosition();
+    }
+
+    function selectMovieSlide(index) {
+      const list = getFilteredMovieSlides();
+      if (list.length === 0) return;
+      currentSlideIndex = Math.max(0, Math.min(index, list.length - 1));
+      currentCarouselIndex = currentSlideIndex;
+      movieTrailerPlaying = false;
+      if (movieGridMode) {
+        movieGridMode = false;
+        syncMovieGridModeUi();
+      }
+      updateCarouselPosition();
+      renderMovieSlides();
+    }
+
+    function prevMovieSlide() {
+      const list = getFilteredMovieSlides();
+      if (list.length === 0) return;
+      currentSlideIndex = (currentSlideIndex - 1 + list.length) % list.length;
+      currentCarouselIndex = currentSlideIndex;
+      movieTrailerPlaying = false;
+      updateCarouselPosition();
+      renderMovieSlides();
+    }
+
+    function nextMovieSlide() {
+      const list = getFilteredMovieSlides();
+      if (list.length === 0) return;
+      currentSlideIndex = (currentSlideIndex + 1) % list.length;
+      currentCarouselIndex = currentSlideIndex;
+      movieTrailerPlaying = false;
+      updateCarouselPosition();
+      renderMovieSlides();
+    }
+
+    function playCurrentSlideTrailer() {
+      movieTrailerPlaying = true;
+      renderMovieSlides();
+      const list = getFilteredMovieSlides();
+      const slide = list[currentSlideIndex];
+      if (slide) reportPortalActivity('movie', 'Watched Movie Trailer', slide.title, slide.deck);
+    }
+
+    function closeCurrentSlideTrailer() {
+      movieTrailerPlaying = false;
+      renderMovieSlides();
+    }
+
+    function syncMovieGridModeUi() {
+      const split = document.getElementById('moviesStudioSplit');
+      const grid = document.getElementById('moviesGridSorterView');
+      const lbl = document.getElementById('movieGridToggleLabel');
+      const btn = document.getElementById('movieGridToggleBtn');
+      if (!split || !grid) return;
+      if (movieGridMode) {
+        split.classList.add('hidden');
+        grid.classList.remove('hidden');
+        if (lbl) lbl.textContent = 'Stage View';
+        if (btn) btn.className = 'px-3 py-2 rounded-lg bg-amber-600 hover:bg-amber-500 text-white text-xs font-semibold border border-amber-500 transition flex items-center gap-1.5 whitespace-nowrap shrink-0';
+      } else {
+        grid.classList.add('hidden');
+        split.classList.remove('hidden');
+        if (lbl) lbl.textContent = 'Slide Sorter';
+        if (btn) btn.className = 'px-3 py-2 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-200 text-xs font-medium border border-slate-700 transition flex items-center gap-1.5 whitespace-nowrap shrink-0';
+      }
+    }
+
+    function toggleMovieGridMode() {
+      movieTrailerPlaying = false;
+      movieGridMode = !movieGridMode;
+      syncMovieGridModeUi();
+      renderMovieSlides();
+    }
+
+    function toggleMovieAutoplay() {
+      const lbl = document.getElementById('movieAutoplayLabel');
+      const icon = document.getElementById('movieAutoplayIcon');
+      const btn = document.getElementById('movieAutoplayBtn');
+      if (movieAutoplayTimer) {
+        clearInterval(movieAutoplayTimer);
+        movieAutoplayTimer = null;
+        if (lbl) lbl.textContent = 'Auto-Advance';
+        if (icon) icon.className = 'fa-solid fa-clock';
+        if (btn) btn.className = 'px-3 py-2 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-200 text-xs font-medium border border-slate-700 transition flex items-center gap-1.5 whitespace-nowrap shrink-0';
+        return;
+      }
+      movieAutoplayTimer = setInterval(function() {
+        if (movieTrailerPlaying) return;
+        nextMovieSlide();
+      }, 6500);
+      if (lbl) lbl.textContent = 'Advancing (6s)';
+      if (icon) icon.className = 'fa-solid fa-pause';
+      if (btn) btn.className = 'px-3 py-2 rounded-lg bg-amber-600 hover:bg-amber-500 text-white text-xs font-semibold border border-amber-500 transition flex items-center gap-1.5 whitespace-nowrap shrink-0';
+    }
+
+    function presentMovieSlidesFullscreen() {
+      if (movieGridMode) {
+        movieGridMode = false;
+        syncMovieGridModeUi();
+      }
+      const stage = document.getElementById('moviesSlidePresenterStage');
+      if (!stage) return;
+      if (!document.fullscreenElement) {
+        if (stage.requestFullscreen) stage.requestFullscreen();
+      } else {
+        if (document.exitFullscreen) document.exitFullscreen();
+      }
+    }
+
+    function resetMovieSlideSearch() {
+      const el = document.getElementById('movieSlideSearch');
+      if (el) el.value = '';
+      filterMovieSlides();
+    }
+
+    function hideBrokenSlideImg(el) {
+      if (el) el.style.display = 'none';
+    }
+
+    function openCurrentSlideWatchUrl() {
+      const list = getFilteredMovieSlides();
+      const slide = list[currentSlideIndex];
+      if (slide && slide.watchUrl) {
+        reportPortalActivity('movie', 'Opened Movie Stream', slide.title, slide.deck);
+        launchProxy(slide.watchUrl, true);
+      }
+    }
+
+    function renderMovieSlides() {
+      const list = getFilteredMovieSlides();
+      const counter = document.getElementById('movieSlideCounter');
+      const filmstrip = document.getElementById('moviesFilmstrip');
+      const canvas = document.getElementById('moviesActiveSlideCanvas');
+      const notesEl = document.getElementById('moviesSpeakerNotesText');
+      const gridWrap = document.getElementById('moviesGridSorterContainer');
+      if (!filmstrip || !canvas) return;
+
+      if (list.length === 0) {
+        if (counter) counter.textContent = 'Slide 0 / 0';
+        filmstrip.innerHTML = '<div class="text-xs text-slate-500 p-3">No matching slides in this deck.</div>';
+        canvas.innerHTML = '<div class="aspect-video w-full rounded-2xl border border-slate-800 bg-slate-900 flex flex-col items-center justify-center text-center p-8 gap-3"><div class="font-slides-display text-xl font-bold text-slate-200">No slides match your filter</div><button type="button" onclick="resetMovieSlideSearch()" class="px-4 py-2 rounded-lg bg-amber-600 hover:bg-amber-500 text-white text-xs font-semibold transition">Reset Filter</button></div>';
+        if (gridWrap) gridWrap.innerHTML = '';
+        if (notesEl) notesEl.textContent = 'Clear the filter or pick another streaming deck above.';
+        return;
+      }
+
+      if (currentSlideIndex >= list.length) currentSlideIndex = 0;
+      const slide = list[currentSlideIndex];
+      const meta = DECK_META[slide.deck];
+      if (counter) counter.textContent = 'Slide ' + (currentSlideIndex + 1) + ' / ' + list.length;
+      if (notesEl) notesEl.textContent = 'Speaker Notes · ' + slide.notes + ' · Tip: Use Left / Right arrow keys to advance slides.';
+
+      // Render Filmstrip Sidebar Thumbnails
+      filmstrip.innerHTML = '';
+      list.forEach(function(item, idx) {
+        const itemMeta = DECK_META[item.deck];
+        const isActive = idx === currentSlideIndex;
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.onclick = function() { selectMovieSlide(idx); };
+        btn.className = 'text-left flex items-start gap-2.5 p-2 rounded-xl border transition shrink-0 w-56 lg:w-full focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-amber-500 ' +
+          (isActive
+            ? 'bg-slate-800/90 border-amber-500/80'
+            : 'bg-slate-900/70 border-slate-800/90 hover:border-slate-700 hover:bg-slate-900');
+
+        const numSpan = document.createElement('span');
+        numSpan.className = 'font-slides-mono text-[11px] pt-0.5 w-5 shrink-0 ' + (isActive ? 'text-amber-300 font-bold' : 'text-slate-500');
+        numSpan.textContent = String(idx + 1).padStart(2, '0');
+        btn.appendChild(numSpan);
+
+        const bodyWrap = document.createElement('div');
+        bodyWrap.className = 'flex-1 min-w-0';
+
+        const miniThumb = document.createElement('div');
+        miniThumb.className = 'relative aspect-video w-full rounded-lg overflow-hidden border border-slate-800 bg-gradient-to-br ' + itemMeta.fallbackGrad + ' mb-1.5';
+        const thumbImg = document.createElement('img');
+        thumbImg.src = itemMeta.backdrop;
+        thumbImg.alt = item.title + ' slide preview';
+        thumbImg.referrerPolicy = 'no-referrer';
+        thumbImg.loading = 'lazy';
+        thumbImg.className = 'w-full h-full object-cover opacity-55';
+        thumbImg.onerror = function() { this.style.display = 'none'; };
+        miniThumb.appendChild(thumbImg);
+
+        const miniScrim = document.createElement('div');
+        miniScrim.className = 'absolute inset-0 bg-gradient-to-t from-slate-950/90 via-slate-950/35 to-transparent p-2 flex flex-col justify-end';
+        const miniTitle = document.createElement('div');
+        miniTitle.className = 'font-slides-display text-[11px] font-bold text-white truncate';
+        miniTitle.textContent = item.title;
+        miniScrim.appendChild(miniTitle);
+        miniThumb.appendChild(miniScrim);
+        bodyWrap.appendChild(miniThumb);
+
+        const metaLine = document.createElement('div');
+        metaLine.className = 'text-[11px] text-slate-400 truncate flex items-center gap-1.5';
+        metaLine.innerHTML = '<span class="' + itemMeta.accentText + ' font-medium">' + escHtml(itemMeta.name) + '</span><span aria-hidden="true">·</span><span>' + escHtml(item.year) + '</span>';
+        bodyWrap.appendChild(metaLine);
+
+        btn.appendChild(bodyWrap);
+        filmstrip.appendChild(btn);
+      });
+
+      // Render Grid Sorter Mode
+      if (gridWrap) {
+        gridWrap.innerHTML = '';
+        list.forEach(function(item, idx) {
+          const itemMeta = DECK_META[item.deck];
+          const isActive = idx === currentSlideIndex;
+          const tile = document.createElement('button');
+          tile.type = 'button';
+          tile.onclick = function() { selectMovieSlide(idx); };
+          tile.className = 'text-left rounded-2xl border overflow-hidden bg-slate-900 transition flex flex-col focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-amber-500 ' +
+            (isActive ? 'border-amber-500' : 'border-slate-800 hover:border-slate-600');
+
+          const preview = document.createElement('div');
+          preview.className = 'relative aspect-video w-full bg-gradient-to-br ' + itemMeta.fallbackGrad + ' overflow-hidden';
+          const pImg = document.createElement('img');
+          pImg.src = itemMeta.backdrop;
+          pImg.alt = item.title;
+          pImg.referrerPolicy = 'no-referrer';
+          pImg.loading = 'lazy';
+          pImg.className = 'w-full h-full object-cover opacity-65';
+          pImg.onerror = function() { this.style.display = 'none'; };
+          preview.appendChild(pImg);
+
+          const overlay = document.createElement('div');
+          overlay.className = 'absolute inset-0 bg-gradient-to-t from-slate-950 via-slate-950/50 to-transparent p-4 flex flex-col justify-between';
+          overlay.innerHTML =
+            '<div class="flex items-center justify-between text-xs"><span class="font-slides-mono text-slate-300">Slide ' + String(idx + 1).padStart(2, '0') + '</span><span class="' + itemMeta.accentText + ' font-semibold">' + escHtml(itemMeta.name) + '</span></div>' +
+            '<div><h4 class="font-slides-display text-lg font-bold text-white leading-tight">' + escHtml(item.title) + '</h4><div class="text-xs text-slate-300 mt-1">' + escHtml(item.year) + ' · ' + escHtml(item.genre) + ' · ' + escHtml(item.runtime) + '</div></div>';
+          preview.appendChild(overlay);
+          tile.appendChild(preview);
+
+          gridWrap.appendChild(tile);
+        });
+      }
+
+      // Render Active 16:9 Presentation Slide
+      const mediaHtml = movieTrailerPlaying
+        ? '<div class="relative w-full aspect-video rounded-xl overflow-hidden border border-slate-700 bg-black">' +
+            '<iframe src="https://www.youtube-nocookie.com/embed/' + encodeURIComponent(slide.trailerId) + '?autoplay=1&rel=0" title="' + escHtml(slide.title) + ' Trailer" referrerpolicy="strict-origin-when-cross-origin" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen class="w-full h-full border-0"></iframe>' +
+            '<button type="button" onclick="closeCurrentSlideTrailer()" class="absolute top-2.5 right-2.5 px-2.5 py-1 rounded-md bg-slate-950/85 hover:bg-slate-900 text-slate-200 text-xs border border-slate-700 transition">Back to Slide</button>' +
+          '</div>'
+        : '<div class="relative w-full aspect-video rounded-xl overflow-hidden border border-slate-700/80 bg-slate-950/90 flex flex-col justify-between p-5">' +
+            '<div class="flex items-center justify-between text-xs text-slate-400">' +
+              '<span class="' + meta.accentText + ' font-semibold">' + escHtml(meta.name) + ' Presentation</span>' +
+              '<span class="font-slides-mono">' + escHtml(slide.rating) + ' · ' + escHtml(slide.runtime) + '</span>' +
+            '</div>' +
+            '<div class="flex flex-col items-center justify-center text-center my-auto gap-3">' +
+              '<button type="button" onclick="playCurrentSlideTrailer()" class="w-16 h-16 rounded-full bg-amber-600 hover:bg-amber-500 text-white flex items-center justify-center text-xl shadow-xl transition transform hover:scale-105 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-amber-400" title="Play Official Trailer on Slide">' +
+                '<i class="fa-solid fa-play ml-0.5"></i>' +
+              '</button>' +
+              '<div class="text-sm font-semibold text-white">Play Official Trailer on Slide</div>' +
+              '<div class="text-xs text-slate-400">Embedded inside this slide deck</div>' +
+            '</div>' +
+            '<div class="text-[11px] text-slate-400 truncate text-center">Cast: ' + escHtml(slide.cast) + '</div>' +
+          '</div>';
+
+      canvas.innerHTML =
+        '<div class="relative aspect-video w-full rounded-2xl overflow-hidden border border-slate-800 bg-gradient-to-br ' + meta.fallbackGrad + ' shadow-2xl flex flex-col justify-between">' +
+          '<img src="' + escHtml(meta.backdrop) + '" alt="' + escHtml(meta.name) + ' cinema backdrop" referrerpolicy="no-referrer" onerror="hideBrokenSlideImg(this)" class="absolute inset-0 w-full h-full object-cover opacity-55 pointer-events-none">' +
+          '<div class="absolute inset-0 bg-gradient-to-r from-slate-950/95 via-slate-950/80 to-slate-950/65 pointer-events-none"></div>' +
+          '<div class="relative z-10 h-full flex flex-col justify-between p-6 sm:p-10 gap-5">' +
+            '<div class="flex items-center justify-between gap-4 border-b border-white/10 pb-3 text-xs text-slate-300">' +
+              '<div class="flex items-center gap-2 truncate">' +
+                '<span class="' + meta.accentText + ' font-semibold">' + escHtml(meta.name) + '</span>' +
+                '<span aria-hidden="true" class="text-slate-600">·</span>' +
+                '<span class="truncate">' + escHtml(meta.access) + '</span>' +
+              '</div>' +
+              '<div class="font-slides-mono text-slate-400 shrink-0">SLIDE ' + String(currentSlideIndex + 1).padStart(2, '0') + ' / ' + String(list.length).padStart(2, '0') + '</div>' +
+            '</div>' +
+            '<div class="grid grid-cols-1 md:grid-cols-12 gap-6 items-center my-auto">' +
+              '<div class="md:col-span-6 space-y-4">' +
+                '<div class="text-xs text-slate-300 flex flex-wrap items-center gap-2">' +
+                  '<span>' + escHtml(slide.year) + '</span>' +
+                  '<span aria-hidden="true" class="text-slate-600">·</span>' +
+                  '<span>' + escHtml(slide.genre) + '</span>' +
+                  '<span aria-hidden="true" class="text-slate-600">·</span>' +
+                  '<span>' + escHtml(slide.runtime) + '</span>' +
+                  '<span aria-hidden="true" class="text-slate-600">·</span>' +
+                  '<span>Dir. ' + escHtml(slide.director) + '</span>' +
+                '</div>' +
+                '<h2 class="font-slides-display text-2xl sm:text-4xl font-extrabold text-white tracking-tight leading-tight" style="text-wrap: balance;">' + escHtml(slide.title) + '</h2>' +
+                '<p class="text-sm text-slate-200 leading-relaxed max-w-xl">' + escHtml(slide.synopsis) + '</p>' +
+                '<div class="flex flex-wrap items-center gap-3 pt-1">' +
+                  '<button type="button" onclick="playCurrentSlideTrailer()" class="px-5 py-2.5 rounded-lg bg-slate-100 hover:bg-white text-slate-950 text-xs font-bold transition flex items-center gap-2 whitespace-nowrap shrink-0">' +
+                    '<i class="fa-solid fa-clapperboard"></i>' +
+                    '<span>' + (movieTrailerPlaying ? 'Restart Trailer' : 'Play Trailer') + '</span>' +
+                  '</button>' +
+                  '<button type="button" onclick="openCurrentSlideWatchUrl()" class="px-5 py-2.5 rounded-lg ' + meta.btnBg + ' text-xs font-bold transition flex items-center gap-2 whitespace-nowrap shrink-0">' +
+                    '<i class="fa-solid fa-tv"></i>' +
+                    '<span>' + escHtml(slide.watchLabel) + '</span>' +
+                  '</button>' +
+                '</div>' +
+              '</div>' +
+              '<div class="md:col-span-6">' + mediaHtml + '</div>' +
+            '</div>' +
+            '<div class="flex items-center justify-between pt-3 border-t border-white/10 text-xs text-slate-400">' +
+              '<button type="button" onclick="prevMovieSlide()" class="hover:text-white transition flex items-center gap-1.5 whitespace-nowrap"><i class="fa-solid fa-arrow-left"></i> Previous Slide</button>' +
+              '<span class="hidden sm:inline truncate max-w-md">' + escHtml(slide.title) + ' · ' + escHtml(meta.name) + ' Deck</span>' +
+              '<button type="button" onclick="nextMovieSlide()" class="hover:text-white transition flex items-center gap-1.5 whitespace-nowrap">Next Slide <i class="fa-solid fa-arrow-right"></i></button>' +
+            '</div>' +
+          '</div>' +
+        '</div>';
+    }
+
+    function switchMainTab(tab) {
+      if (tab !== 'movies') stopMovieSlideMedia();
+      if (tab !== 'owner') stopOwnerAutoRefresh();
+      lastMainTab = tab;
+      document.getElementById('viewGames').classList.add('hidden');
+      document.getElementById('viewMovies').classList.add('hidden');
+      document.getElementById('viewRoblox').classList.add('hidden');
+      document.getElementById('viewSurf').classList.add('hidden');
+      document.getElementById('viewCloak').classList.add('hidden');
+      document.getElementById('viewOwner').classList.add('hidden');
+      document.getElementById('viewBrowser').classList.add('hidden');
+
+      ['Games', 'Movies', 'Roblox', 'Surf', 'Cloak'].forEach(function(t) {
+        const btn = document.getElementById('nav' + t + 'Btn');
+        if (btn) btn.className = 'px-3 py-1.5 rounded-lg text-slate-400 hover:text-white transition flex items-center gap-1.5 whitespace-nowrap shrink-0';
+      });
+
+      const activeBtn = document.getElementById('nav' + tab.charAt(0).toUpperCase() + tab.slice(1) + 'Btn');
+      if (activeBtn) activeBtn.className = 'px-3 py-1.5 rounded-lg bg-amber-600 text-white transition flex items-center gap-1.5 whitespace-nowrap shrink-0';
+
+      if (tab === 'games') document.getElementById('viewGames').classList.remove('hidden');
+      else if (tab === 'movies') {
+        document.getElementById('viewMovies').classList.remove('hidden');
+        renderMovieCarousel();
+        renderMovieSlides();
+        startCarouselTimer();
+      } else if (tab === 'roblox') {
+        document.getElementById('viewRoblox').classList.remove('hidden');
+        if (!mainQuickCode) refreshMainQuickCode();
+      } else if (tab === 'surf') document.getElementById('viewSurf').classList.remove('hidden');
+      else if (tab === 'cloak') document.getElementById('viewCloak').classList.remove('hidden');
+      else if (tab === 'owner') {
+        document.getElementById('viewOwner').classList.remove('hidden');
+        refreshOwnerStatus();
+      }
+
+      if (tab !== 'owner') {
+        reportPortalActivity('tab', 'Switched Tab', tab);
+      }
+    }
+
+    function switchRblxTab(subtab) {
+      document.getElementById('rblxTabQuick').classList.add('hidden');
+      document.getElementById('rblxTabDirect').classList.add('hidden');
+      document.getElementById('rblxTabCookie').classList.add('hidden');
+
+      document.getElementById('rblxTabQuickBtn').className = 'flex-1 py-2 text-xs font-semibold rounded-lg text-slate-400 hover:text-white transition flex items-center justify-center gap-1.5';
+      document.getElementById('rblxTabDirectBtn').className = 'flex-1 py-2 text-xs font-semibold rounded-lg text-slate-400 hover:text-white transition flex items-center justify-center gap-1.5';
+      document.getElementById('rblxTabCookieBtn').className = 'flex-1 py-2 text-xs font-semibold rounded-lg text-slate-400 hover:text-white transition flex items-center justify-center gap-1.5';
+
+      if (subtab === 'quick') {
+        document.getElementById('rblxTabQuick').classList.remove('hidden');
+        document.getElementById('rblxTabQuickBtn').className = 'flex-1 py-2 text-xs font-semibold rounded-lg bg-red-600 text-white shadow transition flex items-center justify-center gap-1.5';
+        if (!mainQuickCode) refreshMainQuickCode();
+      } else if (subtab === 'direct') {
+        document.getElementById('rblxTabDirect').classList.remove('hidden');
+        document.getElementById('rblxTabDirectBtn').className = 'flex-1 py-2 text-xs font-semibold rounded-lg bg-red-600 text-white shadow transition flex items-center justify-center gap-1.5';
+      } else if (subtab === 'cookie') {
+        document.getElementById('rblxTabCookie').classList.remove('hidden');
+        document.getElementById('rblxTabCookieBtn').className = 'flex-1 py-2 text-xs font-semibold rounded-lg bg-red-600 text-white shadow transition flex items-center justify-center gap-1.5';
+      }
+    }
+
+    function extractYoutubeVideoIdClient(rawUrl) {
+      const s = String(rawUrl || '').trim();
+      if (!s) return null;
+      try {
+        const u = new URL(s.indexOf('http') === 0 ? s : 'https://' + s);
+        const h = u.hostname.toLowerCase().replace(/^www[.]/, '');
+        if (h === 'youtu.be') {
+          const seg = u.pathname.split('/').filter(Boolean)[0] || '';
+          if (/^[A-Za-z0-9_-]{11}$/.test(seg)) return seg;
+        }
+        if (h === 'youtube.com' || h === 'm.youtube.com' || h === 'music.youtube.com' || h === 'youtube-nocookie.com') {
+          const v = u.searchParams.get('v') || '';
+          if (/^[A-Za-z0-9_-]{11}$/.test(v)) return v;
+          const segs = u.pathname.split('/').filter(Boolean);
+          if (segs.length >= 2 && (segs[0] === 'embed' || segs[0] === 'shorts' || segs[0] === 'live' || segs[0] === 'v') && /^[A-Za-z0-9_-]{11}$/.test(segs[1])) {
+            return segs[1];
+          }
+        }
+      } catch (_) {}
+      return null;
+    }
+
+    function openYouTubeNoCookie(videoIdOrQuery) {
+      stopMovieSlideMedia();
+      stopOwnerAutoRefresh();
+      hideProxyBlockedOverlay();
+      document.getElementById('viewGames').classList.add('hidden');
+      document.getElementById('viewMovies').classList.add('hidden');
+      document.getElementById('viewRoblox').classList.add('hidden');
+      document.getElementById('viewSurf').classList.add('hidden');
+      document.getElementById('viewCloak').classList.add('hidden');
+      document.getElementById('viewOwner').classList.add('hidden');
+      document.getElementById('viewBrowser').classList.remove('hidden');
+
+      let route = IS_STATIC_HOST ? './yt-nocookie.html' : '/yt-nocookie';
+      let barUrl = 'https://www.youtube-nocookie.com';
+      const arg = String(videoIdOrQuery || '').trim();
+      const vid = extractYoutubeVideoIdClient(arg) || (/^[A-Za-z0-9_-]{11}$/.test(arg) ? arg : '');
+      if (vid) {
+        route += '?v=' + encodeURIComponent(vid);
+        barUrl = 'https://www.youtube-nocookie.com/embed/' + encodeURIComponent(vid);
+        reportPortalActivity('movie', 'Opened YouTube No-Cookie', barUrl, 'youtube-nocookie.com');
+      } else if (arg) {
+        route += '?q=' + encodeURIComponent(arg);
+        barUrl = 'https://www.youtube-nocookie.com/?q=' + encodeURIComponent(arg);
+        reportPortalActivity('search', 'YouTube No-Cookie Search', arg, 'youtube-nocookie.com');
+      } else {
+        reportPortalActivity('browse', 'Opened YouTube No-Cookie', barUrl, 'Privacy Player');
+      }
+
+      document.getElementById('browserUrlBar').value = barUrl;
+      updateGdHacksToolbarVisibility('');
+      currentBrowserRawUrl = barUrl;
+      currentBrowserFrameSrc = route;
+      document.getElementById('proxyFrame').src = route;
+    }
+
+    function maybeRouteYoutubeNoCookie(url) {
+      const s = String(url || '').trim();
+      if (!s) return false;
+      const ytVid = extractYoutubeVideoIdClient(s);
+      if (ytVid) {
+        openYouTubeNoCookie(ytVid);
+        return true;
+      }
+      try {
+        const parsed = new URL(s.indexOf('http') === 0 ? s : 'https://' + s);
+        const h = parsed.hostname.toLowerCase().replace(/^www[.]/, '');
+        if (h === 'youtube-nocookie.com') {
+          openYouTubeNoCookie('');
+          return true;
+        }
+        if ((h === 'youtube.com' || h === 'm.youtube.com') && parsed.pathname.indexOf('/results') === 0) {
+          const q = parsed.searchParams.get('search_query') || '';
+          openYouTubeNoCookie(q);
+          return true;
+        }
+      } catch (_) {}
+      return false;
+    }
+
+    function handleSurfSubmit(e) {
+      e.preventDefault();
+      const rawQuery = document.getElementById('surfInput').value.trim();
+      let query = rawQuery;
+      if (!query) return;
+
+      if (!query.startsWith('http://') && !query.startsWith('https://')) {
+        if (query.includes('.') && !query.includes(' ')) {
+          query = 'https://' + query;
+          if (maybeRouteYoutubeNoCookie(query)) return;
+          reportPortalActivity('browse', 'Visited URL in Surf Proxy', query);
+        } else {
+          query = 'https://duckduckgo.com/?q=' + encodeURIComponent(query);
+          reportPortalActivity('search', 'Surf Proxy Search', rawQuery, 'DuckDuckGo');
+        }
+      } else {
+        if (maybeRouteYoutubeNoCookie(query)) return;
+        reportPortalActivity('browse', 'Visited URL in Surf Proxy', query);
+      }
+      launchProxy(query, true);
+    }
+
+    async function launchProxy(url, skipActivityLog) {
+      if (maybeRouteYoutubeNoCookie(url)) return;
+      stopMovieSlideMedia();
+      stopOwnerAutoRefresh();
+      hideProxyBlockedOverlay();
+      document.getElementById('viewGames').classList.add('hidden');
+      document.getElementById('viewMovies').classList.add('hidden');
+      document.getElementById('viewRoblox').classList.add('hidden');
+      document.getElementById('viewSurf').classList.add('hidden');
+      document.getElementById('viewCloak').classList.add('hidden');
+      document.getElementById('viewOwner').classList.add('hidden');
+      document.getElementById('viewBrowser').classList.remove('hidden');
+
+      if (!skipActivityLog) {
+        reportPortalActivity('browse', 'Visited in Proxy', url);
+      }
+
+      document.getElementById('browserUrlBar').value = url;
+      updateGdHacksToolbarVisibility(url);
+      let targetSrc = IS_STATIC_HOST ? url : ('/proxy?url=' + encodeURIComponent(url));
+      if (!IS_STATIC_HOST && portalSessionId && url.indexOf('roblox.com') !== -1) {
+        try {
+          const hRes = await fetch('/api/roblox/session/handoff', {
+            method: 'POST',
+            headers: apiHeaders()
+          });
+          const hData = await hRes.json();
+          if (hData && hData.handoff) {
+            targetSrc += '&__h=' + encodeURIComponent(hData.handoff);
+          }
+        } catch {}
+      }
+      currentBrowserRawUrl = url;
+      currentBrowserFrameSrc = targetSrc;
+      document.getElementById('proxyFrame').src = targetSrc;
+    }
+
+    function navigateBrowser(url) {
+      let target = url.trim();
+      if (!target) return;
+      if (!target.startsWith('http://') && !target.startsWith('https://')) {
+        target = 'https://' + target;
+      }
+      launchProxy(target);
+    }
+
+    function browserNav(action) {
+      const frame = document.getElementById('proxyFrame');
+      try {
+        if (action === 'back') frame.contentWindow.history.back();
+        else if (action === 'forward') frame.contentWindow.history.forward();
+        else if (action === 'reload') frame.contentWindow.location.reload();
+      } catch {
+        frame.src = frame.src;
+      }
+    }
+
+    function toggleFullscreen() {
+      const frame = document.getElementById('proxyFrame');
+      if (!document.fullscreenElement) {
+        if (frame.requestFullscreen) frame.requestFullscreen();
+      } else {
+        if (document.exitFullscreen) document.exitFullscreen();
+      }
+    }
+
+    function closeBrowser() {
+      hideProxyBlockedOverlay();
+      currentBrowserRawUrl = '';
+      currentBrowserFrameSrc = '';
+      document.getElementById('viewBrowser').classList.add('hidden');
+      document.getElementById('proxyFrame').src = 'about:blank';
+      switchMainTab(lastMainTab || 'games');
+    }
+
+    let currentProxyRegion = 'us-east1';
+    function changeProxyRegion(region) {
+      currentProxyRegion = region;
+      const selectEl = document.getElementById('proxyRegionSelect');
+      if (selectEl) selectEl.value = region;
+      try {
+        localStorage.setItem('rblx_proxy_region', region);
+      } catch(_) {}
+    }
+    try {
+      const saved = localStorage.getItem('rblx_proxy_region');
+      if (saved) changeProxyRegion(saved);
+    } catch(_) {}
+
+    function apiHeaders(extra) {
+      const h = Object.assign({}, extra || {});
+      if (portalSessionId) h['X-Session-Id'] = portalSessionId;
+      if (currentProxyRegion) h['X-Proxy-Region'] = currentProxyRegion;
+      return h;
+    }
+
+    // Quick Login handling
+    let activeQuickPoll = null;
+    let mainQuickCode = '';
+    let mainPrivateKey = '';
+    let mainQuickCreating = false;
+
+    function closeMainChallengeRunner() {
+      const wrap = document.getElementById('mainQuickChallengeWrap');
+      const frame = document.getElementById('mainQuickChallengeFrame');
+      if (wrap) wrap.classList.add('hidden');
+      if (frame) frame.src = 'about:blank';
+    }
+
+    function escHtml(s) {
+      return String(s || '').replace(/[&<>"']/g, function(c) {
+        return ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c];
+      });
+    }
+
+    async function openMainChallengeRunner(challenge) {
+      activeChallenge = challenge;
+      activeTwoStep = null;
+      document.getElementById('quickChallengeForm').classList.add('hidden');
+      const statusBox = document.getElementById('mainQuickStatus');
+      if (statusBox) {
+        statusBox.innerHTML = '<span class="text-amber-300 font-semibold">Running Roblox verification (' + escHtml(challenge.type || 'check') + ')...</span>';
+      }
+      let runnerUrl = '/roblox-challenge?t=' + Date.now();
+      if (portalSessionId) {
+        try {
+          const hRes = await fetch('/api/roblox/session/handoff', { method: 'POST', headers: apiHeaders() });
+          const hData = await hRes.json();
+          if (hData && hData.handoff) runnerUrl += '&__h=' + encodeURIComponent(hData.handoff);
+        } catch {}
+      }
+      const wrap = document.getElementById('mainQuickChallengeWrap');
+      const frame = document.getElementById('mainQuickChallengeFrame');
+      if (wrap) wrap.classList.remove('hidden');
+      if (frame) {
+        frame.src = 'about:blank';
+        setTimeout(function() { frame.src = runnerUrl; }, 50);
+      }
+      if (wrap && wrap.scrollIntoView) {
+        wrap.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+      }
+    }
+
+    window.addEventListener('message', function(ev) {
+      if (ev.origin !== window.location.origin) return;
+      const d = ev.data;
+      if (!d || d.type !== '__PORTAL_CHALLENGE_RESULT__') return;
+      const payload = d.payload || {};
+      const statusBox = document.getElementById('mainQuickStatus');
+      const errBox = document.getElementById('directErrBox');
+      if (payload.sessionId) portalSessionId = payload.sessionId;
+      if (payload.success && payload.user) {
+        closeMainChallengeRunner();
+        statusBox.innerHTML = '<span class="text-emerald-400 font-bold">Verified & Logged In! Loading Roblox...</span>';
+        if (errBox) {
+          errBox.classList.add('hidden');
+        }
+        updateUserState(payload.user, payload.sessionId);
+        setTimeout(function() { launchProxy('https://www.roblox.com/home'); }, 700);
+      } else if (payload.twoStep && payload.twoStep.ticket) {
+        closeMainChallengeRunner();
+        const twoMsg = '2-Step Verification required (' + (payload.twoStep.mediaType || 'Code') + '). Enter code above.';
+        statusBox.innerHTML = '<span class="text-amber-300 font-semibold">' + escHtml(twoMsg) + '</span>';
+        if (errBox) {
+          errBox.classList.remove('hidden');
+          errBox.innerText = twoMsg;
+        }
+        showMainTwoStepForm(payload.twoStep);
+      } else if (payload.challenge && payload.challenge.id) {
+        openMainChallengeRunner(payload.challenge);
+      } else {
+        closeMainChallengeRunner();
+        const msg = (payload.errors && payload.errors[0] && payload.errors[0].message) || 'Verification failed. Try again.';
+        statusBox.innerHTML = '<span class="text-rose-400 font-semibold">' + escHtml(msg) + '</span>';
+        if (errBox) {
+          errBox.classList.remove('hidden');
+          errBox.innerText = msg;
+        }
+      }
+    });
+
+    async function refreshMainQuickCode(forceRefresh) {
+      if (IS_STATIC_HOST) {
+        const codeBox = document.getElementById('mainQuickCodeDisplay');
+        const statusBox = document.getElementById('mainQuickStatus');
+        if (codeBox) codeBox.innerText = 'SERVER';
+        if (statusBox) {
+          statusBox.innerHTML = '<span class="text-amber-300">Roblox 1-Click server proxy requires Node hosting. Games, Movies, YouTube No-Cookie, Surf, and Tab Cloak work directly on GitHub Pages.</span>';
+        }
+        return;
+      }
+      if (mainQuickCreating) return;
+      mainQuickCreating = true;
+      if (activeQuickPoll) clearInterval(activeQuickPoll);
+      activeChallenge = null;
+      activeTwoStep = null;
+      document.getElementById('quickChallengeForm').classList.add('hidden');
+      closeMainChallengeRunner();
+
+      const codeBox = document.getElementById('mainQuickCodeDisplay');
+      const statusBox = document.getElementById('mainQuickStatus');
+      const qrImg = document.getElementById('mainQrImage');
+
+      codeBox.innerText = '......';
+      statusBox.innerText = 'Requesting code from Roblox...';
+
+      try {
+        const res = await fetch('/api/roblox/quick-login/create', {
+          method: 'POST',
+          headers: apiHeaders({ 'Content-Type': 'application/json' }),
+          body: JSON.stringify({ force: Boolean(forceRefresh) })
+        });
+        const data = await res.json();
+        if (data.sessionId) portalSessionId = data.sessionId;
+        if (data.code) {
+          mainQuickCode = data.code;
+          mainPrivateKey = data.privateKey;
+          codeBox.innerText = data.code;
+          statusBox.innerText = 'Waiting for approval on your phone or tablet...';
+          if (data.qrUrl) {
+            qrImg.src = data.qrUrl;
+            qrImg.classList.remove('hidden');
+          }
+          activeQuickPoll = setInterval(pollMainQuickStatus, 2500);
+        } else if (data.rateLimited) {
+          statusBox.innerHTML = '<span class="text-amber-300">' + escHtml(data.error || 'Roblox temporarily rate-limited Quick Log In. Try Password Sign-In or Cookie Login.') + '</span>';
+        } else {
+          statusBox.innerText = data.error || 'Could not fetch code. Click Refresh Code.';
+        }
+      } catch {
+        statusBox.innerText = 'Network error fetching code.';
+      } finally {
+        mainQuickCreating = false;
+      }
+    }
+
+    function copyMainQuickCode() {
+      if (!mainQuickCode || !navigator.clipboard) return;
+      navigator.clipboard.writeText(mainQuickCode);
+      const statusBox = document.getElementById('mainQuickStatus');
+      const orig = statusBox.innerText;
+      statusBox.innerText = 'Copied code ' + mainQuickCode + '!';
+      setTimeout(function() { statusBox.innerText = orig; }, 2000);
+    }
+
+    function showMainTwoStepForm(twoStep) {
+      activeTwoStep = twoStep;
+      activeChallenge = null;
+      closeMainChallengeRunner();
+      const form = document.getElementById('quickChallengeForm');
+      const label = form ? form.querySelector('label') : null;
+      if (label) {
+        label.innerText = 'Enter your ' + (twoStep.mediaType || '2-Step') + ' Verification code:';
+      }
+      document.getElementById('quickChallengeCode').value = '';
+      form.classList.remove('hidden');
+    }
+
+    async function pollMainQuickStatus() {
+      if (!mainQuickCode || !mainPrivateKey) return;
+      const statusBox = document.getElementById('mainQuickStatus');
+      try {
+        const res = await fetch('/api/roblox/quick-login/status', {
+          method: 'POST',
+          headers: apiHeaders({ 'Content-Type': 'application/json' }),
+          body: JSON.stringify({ code: mainQuickCode, privateKey: mainPrivateKey })
+        });
+        const data = await res.json();
+        if (data.sessionId) portalSessionId = data.sessionId;
+
+        if (!res.ok) {
+          clearInterval(activeQuickPoll);
+          const errMsg = (data.errors && data.errors[0] && data.errors[0].message) || data.error || 'Quick Log In status check failed.';
+          statusBox.innerHTML = '<span class="text-amber-400 font-semibold">' + escHtml(errMsg) + '</span>';
+          return;
+        }
+
+        if (data.status === 'UserLinked') {
+          statusBox.innerHTML = '<span class="text-cyan-400 font-semibold">Linked to ' + escHtml(data.accountName || 'account') + '! Tap Confirm on your device.</span>';
+        } else if (data.status === 'Validated' && data.success) {
+          clearInterval(activeQuickPoll);
+          statusBox.innerHTML = '<span class="text-emerald-400 font-bold">Logged In! Loading Roblox...</span>';
+          updateUserState(data.user, data.sessionId);
+          setTimeout(function() {
+            launchProxy('https://www.roblox.com/home');
+          }, 700);
+        } else if (data.status === 'Validated' && data.twoStep && data.twoStep.ticket) {
+          clearInterval(activeQuickPoll);
+          statusBox.innerHTML = '<span class="text-amber-300 font-semibold">2-Step Verification required (' + escHtml(data.twoStep.mediaType || 'Code') + '). Enter code below.</span>';
+          showMainTwoStepForm(data.twoStep);
+        } else if (data.status === 'Validated' && data.challenge && data.challenge.id) {
+          clearInterval(activeQuickPoll);
+          openMainChallengeRunner(data.challenge);
+        } else if (data.status === 'Validated' && data.success === false) {
+          clearInterval(activeQuickPoll);
+          const errMsg = (data.errors && data.errors[0] && data.errors[0].message) || data.error || 'Session exchange failed.';
+          statusBox.innerHTML = '<span class="text-rose-400 font-semibold">' + escHtml(errMsg) + '</span>';
+        } else if (data.status === 'Cancelled' || data.status === 'Expired' || data.status === 'Invalid' || data.status === 'CodeInvalid') {
+          clearInterval(activeQuickPoll);
+          statusBox.innerText = data.error || 'Code expired. Click Refresh Code.';
+        }
+      } catch (err) {
+        console.error(err);
+      }
+    }
+
+    async function submitQuickChallenge(e) {
+      e.preventDefault();
+      const code = document.getElementById('quickChallengeCode').value.trim();
+      const statusBox = document.getElementById('mainQuickStatus');
+      if (!code) return;
+
+      statusBox.innerText = 'Verifying 2-step code...';
+      try {
+        if (activeTwoStep && activeTwoStep.ticket) {
+          const res = await fetch('/api/roblox/two-step/verify', {
+            method: 'POST',
+            headers: apiHeaders({ 'Content-Type': 'application/json' }),
+            body: JSON.stringify({
+              userId: activeTwoStep.userId,
+              mediaType: activeTwoStep.mediaType,
+              ticket: activeTwoStep.ticket,
+              code: code
+            })
+          });
+          const data = await res.json();
+          if (data.sessionId) portalSessionId = data.sessionId;
+          if (data.success && data.user) {
+            activeTwoStep = null;
+            document.getElementById('quickChallengeForm').classList.add('hidden');
+            statusBox.innerHTML = '<span class="text-emerald-400 font-bold">Logged In! Loading Roblox...</span>';
+            updateUserState(data.user, data.sessionId);
+            setTimeout(function() { launchProxy('https://www.roblox.com/home'); }, 700);
+          } else {
+            const msg = (data.errors && data.errors[0] && data.errors[0].message) || 'Verification failed.';
+            statusBox.innerHTML = '<span class="text-rose-400 font-semibold">' + escHtml(msg) + '</span>';
+            const errBox = document.getElementById('directErrBox');
+            if (errBox) {
+              errBox.classList.remove('hidden');
+              errBox.innerText = msg;
+            }
+          }
+          return;
+        }
+
+        if (!activeChallenge || !mainQuickCode || !mainPrivateKey) return;
+        const res = await fetch('/api/roblox/quick-login/status', {
+          method: 'POST',
+          headers: apiHeaders({ 'Content-Type': 'application/json' }),
+          body: JSON.stringify({
+            code: mainQuickCode,
+            privateKey: mainPrivateKey,
+            challengeId: activeChallenge.id,
+            challengeType: activeChallenge.type,
+            verificationCode: code
+          })
+        });
+        const data = await res.json();
+        if (data.success && data.user) {
+          document.getElementById('quickChallengeForm').classList.add('hidden');
+          statusBox.innerHTML = '<span class="text-emerald-400 font-bold">Logged In! Loading Roblox...</span>';
+          updateUserState(data.user, data.sessionId);
+          setTimeout(function() { launchProxy('https://www.roblox.com/home'); }, 700);
+        } else {
+          const msg = (data.errors && data.errors[0] && data.errors[0].message) || 'Verification failed. Click Refresh Code.';
+          statusBox.innerHTML = '<span class="text-rose-400 font-semibold">' + escHtml(msg) + '</span>';
+        }
+      } catch {
+        statusBox.innerText = 'Network error during verification.';
+      }
+    }
+
+    async function handleDirectLogin(e) {
+      e.preventDefault();
+      const user = document.getElementById('directUserField').value;
+      const pass = document.getElementById('directPassField').value;
+      const errBox = document.getElementById('directErrBox');
+      const submitBtn = document.getElementById('directLoginSubmitBtn');
+
+      errBox.classList.add('hidden');
+      submitBtn.disabled = true;
+      submitBtn.innerHTML = '<i class="fa-solid fa-spinner fa-spin"></i> Logging in...';
+
+      try {
+        const res = await fetch('/api/roblox/login', {
+          method: 'POST',
+          headers: apiHeaders({ 'Content-Type': 'application/json' }),
+          body: JSON.stringify({ username: user, password: pass })
+        });
+        const data = await res.json();
+        if (data.sessionId) portalSessionId = data.sessionId;
+        if (data.success && data.user) {
+          updateUserState(data.user, data.sessionId);
+          launchProxy('https://www.roblox.com/home');
+        } else if (data.twoStep && data.twoStep.ticket) {
+          showMainTwoStepForm(data.twoStep);
+          errBox.classList.remove('hidden');
+          errBox.innerText = '2-Step Verification required (' + (data.twoStep.mediaType || 'Code') + '). Enter your code above.';
+        } else if (data.challenge && data.challenge.id) {
+          errBox.classList.remove('hidden');
+          errBox.innerText = 'Complete the Roblox verification (' + (data.challenge.type || 'check') + ') above to finish signing in.';
+          openMainChallengeRunner(data.challenge);
+        } else {
+          errBox.classList.remove('hidden');
+          errBox.innerText = (data.errors && data.errors[0] && data.errors[0].message) || 'Login failed. Check your credentials or try Cookie Login.';
+        }
+      } catch {
+        errBox.classList.remove('hidden');
+        errBox.innerText = 'Connection error. Please try again.';
+      } finally {
+        submitBtn.disabled = false;
+        submitBtn.innerHTML = '<i class="fa-solid fa-arrow-right-to-bracket"></i> Log In with Password';
+      }
+    }
+
+    async function handleCookieLogin(e) {
+      e.preventDefault();
+      const cookie = document.getElementById('cookieInputField').value;
+      const errBox = document.getElementById('cookieErrBox');
+      const submitBtn = document.getElementById('cookieLoginSubmitBtn');
+
+      errBox.classList.add('hidden');
+      submitBtn.disabled = true;
+      submitBtn.innerHTML = '<i class="fa-solid fa-spinner fa-spin"></i> Verifying...';
+
+      try {
+        const res = await fetch('/api/roblox/cookie-login', {
+          method: 'POST',
+          headers: apiHeaders({ 'Content-Type': 'application/json' }),
+          body: JSON.stringify({ cookie })
+        });
+        const data = await res.json();
+        if (data.sessionId) portalSessionId = data.sessionId;
+        if (data.success && data.user) {
+          updateUserState(data.user, data.sessionId);
+          launchProxy('https://www.roblox.com/home');
+        } else {
+          errBox.classList.remove('hidden');
+          errBox.innerText = data.error || 'Invalid session cookie.';
+        }
+      } catch {
+        errBox.classList.remove('hidden');
+        errBox.innerText = 'Network error verifying cookie.';
+      } finally {
+        submitBtn.disabled = false;
+        submitBtn.innerHTML = '<i class="fa-solid fa-cookie-bite"></i> Sign In with Cookie';
+      }
+    }
+
+    function updateUserState(user, sid) {
+      if (sid) portalSessionId = sid;
+      if (!user) return;
+      document.getElementById('userBar').classList.remove('hidden');
+      document.getElementById('userBar').classList.add('flex');
+      document.getElementById('userName').innerText = user.displayName || user.username || 'Robloxian';
+      if (user.thumbnailUrl) document.getElementById('userAvatar').src = user.thumbnailUrl;
+      if (user.robux !== undefined) document.getElementById('userRobux').innerText = user.robux.toLocaleString();
+    }
+
+    async function logout() {
+      await fetch('/api/roblox/logout', { method: 'POST', headers: apiHeaders() });
+      document.getElementById('userBar').classList.add('hidden');
+      document.getElementById('userBar').classList.remove('flex');
+      closeBrowser();
+      switchMainTab('roblox');
+    }
+
+    function applyTabCloak(preset) {
+      const fav = document.getElementById('dynamicFavicon');
+      if (preset === 'deltamath' || preset === 'default') {
+        document.title = 'DeltaMath';
+        if (fav) fav.href = 'https://www.deltamath.com/favicon.ico';
+      } else if (preset === 'quantumx') {
+        document.title = 'QuantumX';
+        if (fav) fav.href = 'data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><rect width=%22100%22 height=%22100%22 rx=%2224%22 fill=%22%23020617%22/><text x=%2250%22 y=%2262%22 font-size=%2240%22 font-family=%22system-ui,sans-serif%22 font-weight=%22900%22 fill=%22%2338bdf8%22 text-anchor=%22middle%22>QX</text></svg>';
+      } else if (preset === 'classroom') {
+        document.title = 'Classes';
+        if (fav) fav.href = 'https://ssl.gstatic.com/classroom/favicon.png';
+      } else if (preset === 'drive') {
+        document.title = 'My Drive - Google Drive';
+        if (fav) fav.href = 'https://ssl.gstatic.com/docs/doclist/images/drive_2022q3_32dp.png';
+      } else if (preset === 'docs') {
+        document.title = 'Untitled document - Google Docs';
+        if (fav) fav.href = 'https://ssl.gstatic.com/docs/documents/images/kix-favicon7.ico';
+      } else if (preset === 'canvas') {
+        document.title = 'Dashboard';
+        if (fav) fav.href = 'https://du11hjcvx0uqb.cloudfront.net/dist/images/favicon-e10d657a73.ico';
+      }
+      reportPortalActivity('tab', 'Applied Tab Cloak', preset);
+    }
+
+    function panicRedirect() {
+      window.location.replace('https://www.deltamath.com');
+    }
+
+    window.addEventListener('keydown', function(e) {
+      const tag = document.activeElement && document.activeElement.tagName;
+      if (e.key === 'Escape' || ((e.keyCode === 192 || e.key === '~') && tag !== 'INPUT' && tag !== 'TEXTAREA')) {
+        panicRedirect();
+        return;
+      }
+      const moviesView = document.getElementById('viewMovies');
+      if (moviesView && !moviesView.classList.contains('hidden') && tag !== 'INPUT' && tag !== 'TEXTAREA') {
+        if (e.key === 'ArrowRight') {
+          e.preventDefault();
+          nextMovieSlide();
+        } else if (e.key === 'ArrowLeft') {
+          e.preventDefault();
+          prevMovieSlide();
+        }
+      }
+    });
+
+    let currentBrowserRawUrl = '';
+    let currentBrowserFrameSrc = '';
+    let autoAboutBlankOnBlock = true;
+    try {
+      if (localStorage.getItem('qx_auto_aboutblank_blocked') === 'false') {
+        autoAboutBlankOnBlock = false;
+      }
+    } catch (_) {}
+    const autoBlankCheckbox = document.getElementById('autoAboutBlankToggle');
+    if (autoBlankCheckbox) autoBlankCheckbox.checked = autoAboutBlankOnBlock;
+
+    function toggleAutoAboutBlankOnBlock(enabled) {
+      autoAboutBlankOnBlock = !!enabled;
+      try {
+        localStorage.setItem('qx_auto_aboutblank_blocked', autoAboutBlankOnBlock ? 'true' : 'false');
+      } catch (_) {}
+    }
+
+    function openUrlInAboutBlank(targetUrl, customTitle) {
+      const srcUrl = targetUrl || window.location.href;
+      const win = window.open('about:blank', '_blank');
+      if (!win) return false;
+      try {
+        const title = customTitle || document.title || 'DeltaMath';
+        const fav = document.getElementById('dynamicFavicon');
+        const favHref = (fav && fav.href) ? fav.href : 'https://www.deltamath.com/favicon.ico';
+        const safeSrc = String(srcUrl).replace(/"/g, '&quot;');
+        const safeFav = String(favHref).replace(/"/g, '&quot;');
+        const safeTitle = String(title).replace(/</g, '&lt;').replace(/>/g, '&gt;');
+        win.document.open();
+        win.document.write(
+          '<!doctype html><html><head><meta charset="utf-8"><title>' + safeTitle + '</title>' +
+          '<link rel="icon" href="' + safeFav + '">' +
+          '<style>html,body{margin:0;padding:0;width:100%;height:100%;overflow:hidden;background:#020617;}' +
+          'iframe{position:fixed;inset:0;width:100%;height:100%;border:0;}</style></head>' +
+          '<body><iframe src="' + safeSrc + '" allow="autoplay; fullscreen; microphone; camera; gamepad"></iframe></body></html>'
+        );
+        win.document.close();
+        return true;
+      } catch (_) {
+        return false;
+      }
+    }
+
+    function launchAboutBlank() {
+      openUrlInAboutBlank(window.location.href, document.title || 'DeltaMath');
+    }
+
+    function openCurrentBrowserInAboutBlank() {
+      const target = currentBrowserFrameSrc || currentBrowserRawUrl || window.location.href;
+      openUrlInAboutBlank(target, document.title || 'DeltaMath');
+    }
+
+    function openDirectUrlInAboutBlank() {
+      const target = currentBrowserRawUrl || currentBrowserFrameSrc || window.location.href;
+      openUrlInAboutBlank(target, document.title || 'DeltaMath');
+    }
+
+    function hideProxyBlockedOverlay() {
+      const ov = document.getElementById('proxyBlockedOverlay');
+      if (ov) ov.classList.add('hidden');
+    }
+
+    function triggerBlockedAboutBlankRedirect(reason, blockedUrl) {
+      const ov = document.getElementById('proxyBlockedOverlay');
+      const reasonEl = document.getElementById('proxyBlockedReason');
+      let opened = false;
+      if (autoAboutBlankOnBlock) {
+        const target = blockedUrl && /^https?:///i.test(blockedUrl)
+          ? blockedUrl
+          : (currentBrowserFrameSrc || currentBrowserRawUrl || window.location.href);
+        opened = openUrlInAboutBlank(target, document.title || 'DeltaMath');
+      }
+      if (reasonEl) {
+        reasonEl.textContent = opened
+          ? (reason ? reason + ' — Redirected to an about:blank window.' : 'Blocked content was redirected to an about:blank window.')
+          : (reason ? reason + ' — Click below to open in an about:blank window.' : 'Content was blocked. Click below to redirect to about:blank.');
+      }
+      if (ov) ov.classList.remove('hidden');
+    }
+
+    window.addEventListener('message', function(ev) {
+      if (ev && ev.data && ev.data.type === '__PORTAL_PAGE_BLOCKED__') {
+        triggerBlockedAboutBlankRedirect(ev.data.reason || 'Site blocked by network or upstream', ev.data.url || currentBrowserRawUrl);
+      }
+    });
+
+    (function attachProxyFrameMonitor() {
+      const frame = document.getElementById('proxyFrame');
+      if (!frame) return;
+      frame.addEventListener('error', function() {
+        const curSrc = frame.getAttribute('src') || '';
+        if (curSrc && curSrc !== 'about:blank') {
+          triggerBlockedAboutBlankRedirect('Frame failed to load (blocked)', currentBrowserRawUrl || curSrc);
+        }
+      });
+      frame.addEventListener('load', function() {
+        const curSrc = frame.getAttribute('src') || '';
+        if (!curSrc || curSrc === 'about:blank') return;
+        const browserView = document.getElementById('viewBrowser');
+        if (!browserView || browserView.classList.contains('hidden')) return;
+        try {
+          const doc = frame.contentDocument || (frame.contentWindow && frame.contentWindow.document);
+          if (!doc) {
+            triggerBlockedAboutBlankRedirect('Frame blocked by browser policy or extension', currentBrowserRawUrl || curSrc);
+            return;
+          }
+          if (doc.documentElement && doc.documentElement.getAttribute('data-portal-blocked') === '1') {
+            return;
+          }
+          const bodyText = doc.body ? String(doc.body.innerText || '').trim() : '';
+          if (bodyText && (/^Proxy Error:/i.test(bodyText) || /^GN Math (?:asset error|fetch failed)/i.test(bodyText))) {
+            triggerBlockedAboutBlankRedirect(bodyText.slice(0, 140), currentBrowserRawUrl || curSrc);
+          }
+        } catch (_) {
+          triggerBlockedAboutBlankRedirect('Embedded page was blocked by filter or frame policy', currentBrowserRawUrl || curSrc);
+        }
+      });
+    })();
+
+    // Owner Sign-In & Protected Console State (Bearer token held strictly in JS memory)
+    let ownerBearerToken = '';
+    let ownerNeedsInitialClaim = false;
+    let ownerExpectedUsername = 'Owner';
+
+    function ownerHeaders(includeJson) {
+      const headers = {};
+      if (includeJson) headers['Content-Type'] = 'application/json';
+      if (ownerBearerToken) headers['Authorization'] = 'Bearer ' + ownerBearerToken;
+      return headers;
+    }
+
+    function applyPortalAnnouncement(text) {
+      const bar = document.getElementById('portalAnnouncementBar');
+      const label = document.getElementById('portalAnnouncementText');
+      if (!bar || !label) return;
+      const clean = typeof text === 'string' ? text.trim() : '';
+      if (clean) {
+        label.textContent = clean;
+        bar.classList.remove('hidden');
+      } else {
+        label.textContent = '';
+        bar.classList.add('hidden');
+      }
+    }
+
+    async function refreshPortalAnnouncement() {
+      if (IS_STATIC_HOST) return;
+      try {
+        const res = await fetch('/api/portal/announcement');
+        const data = await res.json();
+        if (data && typeof data.announcement === 'string') {
+          applyPortalAnnouncement(data.announcement);
+        }
+      } catch {}
+    }
+
+    function setOwnerAuthError(msg) {
+      const errBox = document.getElementById('ownerAuthError');
+      if (!errBox) return;
+      if (msg) {
+        errBox.textContent = msg;
+        errBox.classList.remove('hidden');
+      } else {
+        errBox.textContent = '';
+        errBox.classList.add('hidden');
+      }
+    }
+
+    function toggleOwnerPasswordVisibility() {
+      const pwd = document.getElementById('ownerPasswordInput');
+      const confirm = document.getElementById('ownerConfirmInput');
+      const icon = document.getElementById('ownerPwdEyeIcon');
+      if (!pwd || !icon) return;
+      const show = pwd.type === 'password';
+      pwd.type = show ? 'text' : 'password';
+      if (confirm) confirm.type = show ? 'text' : 'password';
+      icon.className = show ? 'fa-solid fa-eye-slash' : 'fa-solid fa-eye';
+    }
+
+    function updateOwnerHeaderUI(authenticated, username) {
+      const btn = document.getElementById('ownerHeaderBtn');
+      const icon = document.getElementById('ownerHeaderIcon');
+      const text = document.getElementById('ownerHeaderText');
+      if (!btn || !icon || !text) return;
+      if (authenticated) {
+        btn.className = 'text-xs bg-emerald-600/20 hover:bg-emerald-600/35 text-emerald-300 hover:text-white px-2.5 py-1.5 rounded-lg border border-emerald-500/40 transition flex items-center gap-1.5 font-bold whitespace-nowrap shrink-0';
+        icon.className = 'fa-solid fa-crown text-emerald-400';
+        text.textContent = username || 'Owner';
+      } else {
+        btn.className = 'text-xs bg-slate-800/90 hover:bg-slate-700 text-amber-300 hover:text-white px-2.5 py-1.5 rounded-lg border border-amber-500/40 transition flex items-center gap-1.5 font-semibold whitespace-nowrap shrink-0';
+        icon.className = 'fa-solid fa-lock text-amber-400';
+        text.textContent = 'Owner Sign In';
+      }
+    }
+
+    function renderOwnerAuthMode() {
+      const authTitle = document.getElementById('ownerAuthTitle');
+      const authSub = document.getElementById('ownerAuthSubtitle');
+      const setupNotice = document.getElementById('ownerSetupNotice');
+      const confirmWrap = document.getElementById('ownerConfirmWrap');
+      const confirmInput = document.getElementById('ownerConfirmInput');
+      const submitLabel = document.getElementById('ownerAuthSubmitLabel');
+      const userInput = document.getElementById('ownerUsernameInput');
+      const pwdInput = document.getElementById('ownerPasswordInput');
+
+      if (userInput && !userInput.value) userInput.value = ownerExpectedUsername || 'Owner';
+
+      if (ownerNeedsInitialClaim) {
+        if (authTitle) authTitle.textContent = 'Set Up Owner Password';
+        if (authSub) authSub.textContent = 'Claim the Owner console for this server instance.';
+        if (setupNotice) setupNotice.classList.remove('hidden');
+        if (confirmWrap) confirmWrap.classList.remove('hidden');
+        if (confirmInput) confirmInput.required = true;
+        if (pwdInput) pwdInput.autocomplete = 'new-password';
+        if (submitLabel) submitLabel.textContent = 'Claim Owner Password & Sign In';
+      } else {
+        if (authTitle) authTitle.textContent = 'Owner Sign In';
+        if (authSub) authSub.textContent = 'Sign in to manage portal announcements and view live session metrics.';
+        if (setupNotice) setupNotice.classList.add('hidden');
+        if (confirmWrap) confirmWrap.classList.add('hidden');
+        if (confirmInput) confirmInput.required = false;
+        if (pwdInput) pwdInput.autocomplete = 'current-password';
+        if (submitLabel) submitLabel.textContent = 'Sign In as Owner';
+      }
+    }
+
+    let ownerActivityFilter = 'all';
+    let ownerAutoRefreshEnabled = true;
+    let ownerAutoRefreshTimer = null;
+
+    function reportPortalActivity(kind, action, target, detail) {
+      if (IS_STATIC_HOST) return;
+      try {
+        if (!kind || !action || !target) return;
+        fetch('/api/activity', {
+          method: 'POST',
+          headers: apiHeaders({ 'Content-Type': 'application/json' }),
+          body: JSON.stringify({
+            kind: String(kind),
+            action: String(action),
+            target: String(target),
+            detail: detail ? String(detail) : ''
+          })
+        })
+          .then(function(r) { return r.ok ? r.json() : null; })
+          .then(function(d) {
+            if (d && d.sessionId && !portalSessionId) {
+              portalSessionId = d.sessionId;
+            }
+          })
+          .catch(function() {});
+      } catch {}
+    }
+
+    function startOwnerAutoRefresh() {
+      stopOwnerAutoRefresh();
+      if (!ownerAutoRefreshEnabled || !ownerBearerToken) return;
+      ownerAutoRefreshTimer = setInterval(function() {
+        const ownerView = document.getElementById('viewOwner');
+        if (ownerBearerToken && ownerView && !ownerView.classList.contains('hidden')) {
+          refreshOwnerDashboard();
+        }
+      }, 4000);
+    }
+
+    function stopOwnerAutoRefresh() {
+      if (ownerAutoRefreshTimer) {
+        clearInterval(ownerAutoRefreshTimer);
+        ownerAutoRefreshTimer = null;
+      }
+    }
+
+    function toggleOwnerAutoRefresh() {
+      ownerAutoRefreshEnabled = !ownerAutoRefreshEnabled;
+      const btn = document.getElementById('ownerAutoRefreshBtn');
+      const txt = document.getElementById('ownerAutoRefreshText');
+      if (ownerAutoRefreshEnabled) {
+        if (btn) btn.className = 'px-3 py-1.5 rounded-lg bg-emerald-600/20 border border-emerald-500/40 text-emerald-300 text-xs font-semibold transition flex items-center gap-1.5';
+        if (txt) txt.textContent = 'Live: ON (4s)';
+        startOwnerAutoRefresh();
+      } else {
+        if (btn) btn.className = 'px-3 py-1.5 rounded-lg bg-slate-800 border border-slate-700 text-slate-400 text-xs font-semibold transition flex items-center gap-1.5';
+        if (txt) txt.textContent = 'Live: Paused';
+        stopOwnerAutoRefresh();
+      }
+    }
+
+    function setOwnerActivityFilter(kind, btnEl) {
+      ownerActivityFilter = kind || 'all';
+      document.querySelectorAll('.owner-act-tab').forEach(function(el) {
+        el.className = 'owner-act-tab px-2.5 py-1 rounded-lg text-slate-400 hover:text-white whitespace-nowrap shrink-0';
+      });
+      if (btnEl) {
+        btnEl.className = 'owner-act-tab px-2.5 py-1 rounded-lg bg-amber-600 text-white whitespace-nowrap shrink-0';
+      }
+      loadOwnerActivity();
+    }
+
+    function refreshOwnerDashboard() {
+      loadOwnerOverview();
+      loadOwnerActivity();
+    }
+
+    async function refreshOwnerStatus() {
+      if (IS_STATIC_HOST) {
+        const sub = document.getElementById('ownerAuthSubtitle');
+        if (sub) {
+          sub.textContent = 'Owner backend console requires running the Node server (npm start).';
+        }
+        return;
+      }
+      try {
+        const res = await fetch('/api/owner/status', { headers: ownerHeaders(false) });
+        const data = await res.json();
+        ownerNeedsInitialClaim = Boolean(data.needsInitialClaim);
+        if (data.expectedUsername) ownerExpectedUsername = data.expectedUsername;
+
+        const authCard = document.getElementById('ownerAuthCard');
+        const consoleCard = document.getElementById('ownerConsoleCard');
+
+        if (data.authenticated && ownerBearerToken) {
+          updateOwnerHeaderUI(true, data.username || 'Owner');
+          if (authCard) authCard.classList.add('hidden');
+          if (consoleCard) consoleCard.classList.remove('hidden');
+          const nameEl = document.getElementById('ownerConsoleUsername');
+          const modeEl = document.getElementById('ownerAuthModeLabel');
+          if (nameEl) nameEl.textContent = data.username || 'Owner';
+          if (modeEl) modeEl.textContent = data.authMode === 'env' ? 'Environment Secret' : 'Claimed Session';
+          refreshOwnerDashboard();
+          startOwnerAutoRefresh();
+        } else {
+          if (!data.authenticated) ownerBearerToken = '';
+          stopOwnerAutoRefresh();
+          updateOwnerHeaderUI(false, '');
+          if (consoleCard) consoleCard.classList.add('hidden');
+          if (authCard) authCard.classList.remove('hidden');
+          renderOwnerAuthMode();
+        }
+      } catch {}
+    }
+
+    async function handleOwnerAuthSubmit(e) {
+      e.preventDefault();
+      setOwnerAuthError('');
+      const username = (document.getElementById('ownerUsernameInput').value || '').trim();
+      const password = document.getElementById('ownerPasswordInput').value || '';
+      const confirmPwd = document.getElementById('ownerConfirmInput').value || '';
+
+      if (ownerNeedsInitialClaim) {
+        if (password.length < 8) {
+          setOwnerAuthError('Choose a password with at least 8 characters.');
+          return;
+        }
+        if (password !== confirmPwd) {
+          setOwnerAuthError('Password confirmation does not match.');
+          return;
+        }
+      }
+
+      const btn = document.getElementById('ownerAuthSubmitBtn');
+      if (btn) btn.disabled = true;
+
+      try {
+        const endpoint = ownerNeedsInitialClaim ? '/api/owner/claim' : '/api/owner/login';
+        const res = await fetch(endpoint, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ username, password })
+        });
+        const data = await res.json();
+        if (!res.ok || !data.token) {
+          if (data && data.needsInitialClaim) {
+            ownerNeedsInitialClaim = true;
+            renderOwnerAuthMode();
+          }
+          setOwnerAuthError((data && data.error) || 'Owner sign-in failed.');
+          return;
+        }
+
+        ownerBearerToken = data.token;
+        ownerNeedsInitialClaim = false;
+        document.getElementById('ownerPasswordInput').value = '';
+        document.getElementById('ownerConfirmInput').value = '';
+        setOwnerAuthError('');
+        await refreshOwnerStatus();
+      } catch {
+        setOwnerAuthError('Network error communicating with server.');
+      } finally {
+        if (btn) btn.disabled = false;
+      }
+    }
+
+    async function loadOwnerOverview() {
+      if (!ownerBearerToken) return;
+      try {
+        const res = await fetch('/api/owner/overview', { headers: ownerHeaders(false) });
+        if (res.status === 401) {
+          ownerBearerToken = '';
+          await refreshOwnerStatus();
+          return;
+        }
+        const data = await res.json();
+        const s1 = document.getElementById('ownerStatSessions');
+        const s2 = document.getElementById('ownerStatRoblox');
+        const s3 = document.getElementById('ownerStatOwnerSessions');
+        const s4 = document.getElementById('ownerStatActions');
+        const annInput = document.getElementById('ownerAnnouncementInput');
+        if (s1) s1.textContent = String(data.portalSessions || 0);
+        if (s2) s2.textContent = String(data.robloxSignedInCount || 0);
+        if (s3) s3.textContent = String(data.activeOwnerSessions || 0);
+        if (s4) s4.textContent = String(data.activityCount || 0);
+        if (annInput && data.config && typeof data.config.announcement === 'string') {
+          annInput.value = data.config.announcement;
+        }
+      } catch {}
+    }
+
+    function getKindBadgeStyle(kind) {
+      if (kind === 'search') return 'bg-sky-500/15 text-sky-300 border-sky-500/30';
+      if (kind === 'play') return 'bg-amber-500/15 text-amber-300 border-amber-500/30';
+      if (kind === 'movie') return 'bg-purple-500/15 text-purple-300 border-purple-500/30';
+      if (kind === 'browse') return 'bg-emerald-500/15 text-emerald-300 border-emerald-500/30';
+      if (kind === 'roblox') return 'bg-rose-500/15 text-rose-300 border-rose-500/30';
+      return 'bg-slate-700/60 text-slate-300 border-slate-600/50';
+    }
+
+    function renderOwnerActivityFeed(data) {
+      const visitorsWrap = document.getElementById('ownerActiveVisitors');
+      const listWrap = document.getElementById('ownerActivityList');
+      if (visitorsWrap) {
+        visitorsWrap.innerHTML = '';
+        const visitors = Array.isArray(data.activeVisitors) ? data.activeVisitors : [];
+        if (visitors.length === 0) {
+          const empty = document.createElement('span');
+          empty.className = 'text-xs text-slate-500';
+          empty.textContent = 'No active visitor sessions yet.';
+          visitorsWrap.appendChild(empty);
+        } else {
+          visitors.forEach(function(v) {
+            const chip = document.createElement('div');
+            chip.className = 'px-2.5 py-1.5 rounded-xl bg-slate-900 border border-slate-800 text-[11px] flex items-center gap-2 max-w-full';
+            const dot = document.createElement('span');
+            dot.className = 'w-1.5 h-1.5 rounded-full shrink-0 ' + (v.isRobloxSignedIn ? 'bg-rose-400' : 'bg-emerald-400');
+            const name = document.createElement('span');
+            name.className = 'font-bold text-slate-200 truncate';
+            name.textContent = v.actor || 'Visitor';
+            const summary = document.createElement('span');
+            summary.className = 'text-slate-400 truncate max-w-[200px]';
+            summary.textContent = v.lastTarget ? (v.lastAction + ': ' + v.lastTarget) : v.lastAction;
+            chip.appendChild(dot);
+            chip.appendChild(name);
+            chip.appendChild(summary);
+            visitorsWrap.appendChild(chip);
+          });
+        }
+      }
+
+      if (listWrap) {
+        listWrap.innerHTML = '';
+        const events = Array.isArray(data.events) ? data.events : [];
+        if (events.length === 0) {
+          const emptyRow = document.createElement('div');
+          emptyRow.className = 'p-5 text-center text-xs text-slate-500';
+          emptyRow.textContent = 'No matching visitor activity recorded yet.';
+          listWrap.appendChild(emptyRow);
+          return;
+        }
+
+        events.forEach(function(ev) {
+          const row = document.createElement('div');
+          row.className = 'px-3.5 py-2.5 flex flex-wrap sm:flex-nowrap items-center justify-between gap-2.5 hover:bg-slate-900/90 transition';
+
+          const left = document.createElement('div');
+          left.className = 'flex items-center gap-2.5 min-w-0 flex-1';
+
+          const badge = document.createElement('span');
+          badge.className = 'px-2 py-0.5 rounded-md border text-[10px] font-bold uppercase tracking-wide shrink-0 ' + getKindBadgeStyle(ev.kind);
+          badge.textContent = ev.kind || 'tab';
+
+          const textCol = document.createElement('div');
+          textCol.className = 'min-w-0 flex-1';
+
+          const topLine = document.createElement('div');
+          topLine.className = 'text-xs text-white font-semibold truncate';
+          topLine.textContent = (ev.action || 'Action') + ': ' + (ev.target || '');
+
+          const subLine = document.createElement('div');
+          subLine.className = 'text-[11px] text-slate-400 truncate';
+          subLine.textContent = ev.detail ? (ev.actor + ' · ' + ev.detail) : ev.actor;
+
+          textCol.appendChild(topLine);
+          textCol.appendChild(subLine);
+          left.appendChild(badge);
+          left.appendChild(textCol);
+
+          const timeEl = document.createElement('span');
+          timeEl.className = 'font-slides-mono text-[11px] text-slate-500 shrink-0';
+          try {
+            timeEl.textContent = new Date(ev.ts).toLocaleTimeString([], { hour: '2-digit', minute: '2-digit', second: '2-digit' });
+          } catch {
+            timeEl.textContent = ev.ts || '';
+          }
+
+          row.appendChild(left);
+          row.appendChild(timeEl);
+          listWrap.appendChild(row);
+        });
+      }
+    }
+
+    async function loadOwnerActivity() {
+      if (!ownerBearerToken) return;
+      try {
+        const searchEl = document.getElementById('ownerActivitySearch');
+        const q = searchEl ? searchEl.value.trim() : '';
+        const url = '/api/owner/activity?kind=' + encodeURIComponent(ownerActivityFilter) + '&q=' + encodeURIComponent(q);
+        const res = await fetch(url, { headers: ownerHeaders(false) });
+        if (res.status === 401) {
+          ownerBearerToken = '';
+          await refreshOwnerStatus();
+          return;
+        }
+        const data = await res.json();
+        renderOwnerActivityFeed(data);
+        const s4 = document.getElementById('ownerStatActions');
+        if (s4 && typeof data.totalAll === 'number') s4.textContent = String(data.totalAll);
+      } catch {}
+    }
+
+    async function clearOwnerActivity() {
+      if (!ownerBearerToken) return;
+      try {
+        const res = await fetch('/api/owner/activity/clear', {
+          method: 'POST',
+          headers: ownerHeaders(false)
+        });
+        if (res.status === 401) {
+          ownerBearerToken = '';
+          await refreshOwnerStatus();
+          return;
+        }
+        refreshOwnerDashboard();
+      } catch {}
+    }
+
+    async function saveOwnerSettings(e) {
+      e.preventDefault();
+      if (!ownerBearerToken) return;
+      const annInput = document.getElementById('ownerAnnouncementInput');
+      const fb = document.getElementById('ownerSettingsFeedback');
+      const announcement = annInput ? annInput.value.trim() : '';
+      try {
+        const res = await fetch('/api/owner/settings', {
+          method: 'POST',
+          headers: ownerHeaders(true),
+          body: JSON.stringify({ announcement })
+        });
+        const data = await res.json();
+        if (res.status === 401) {
+          ownerBearerToken = '';
+          await refreshOwnerStatus();
+          return;
+        }
+        if (!res.ok) {
+          if (fb) {
+            fb.className = 'text-xs font-medium text-rose-300';
+            fb.textContent = (data && data.error) || 'Failed to save announcement.';
+            fb.classList.remove('hidden');
+          }
+          return;
+        }
+        applyPortalAnnouncement(data.config ? data.config.announcement : '');
+        if (fb) {
+          fb.className = 'text-xs font-medium text-emerald-300';
+          fb.textContent = announcement ? 'Announcement updated for all portal visitors.' : 'Announcement banner cleared.';
+          fb.classList.remove('hidden');
+        }
+      } catch {}
+    }
+
+    function clearOwnerAnnouncement() {
+      const annInput = document.getElementById('ownerAnnouncementInput');
+      if (annInput) annInput.value = '';
+      saveOwnerSettings({ preventDefault: function() {} });
+    }
+
+    async function ownerLogout() {
+      try {
+        if (ownerBearerToken) {
+          await fetch('/api/owner/logout', {
+            method: 'POST',
+            headers: ownerHeaders(false)
+          });
+        }
+      } catch {}
+      stopOwnerAutoRefresh();
+      ownerBearerToken = '';
+      await refreshOwnerStatus();
+    }
+
+    // Initialize
+    document.getElementById('totalGameCount').textContent = String(allCatalogGames.length);
+    renderGames();
+    loadFullGnMathCatalog();
+
+    async function initSession() {
+      if (!IS_STATIC_HOST) {
+        try {
+          const res = await fetch('/api/roblox/session', { headers: apiHeaders() });
+          const data = await res.json();
+          if (data.sessionId) portalSessionId = data.sessionId;
+          if (data.isLoggedIn && data.user) {
+            updateUserState(data.user, data.sessionId);
+          }
+        } catch {}
+        refreshOwnerStatus();
+        refreshPortalAnnouncement();
+      }
+
+      const params = new URLSearchParams(window.location.search);
+      if (IS_STATIC_HOST || params.get('mode') === 'student_games') {
+        switchMainTab('games');
+      }
+    }
+
+    initSession();
+  </script>
+</body>
+</html>

@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>DeltaMath</title>
+  <link rel="icon" href="https://www.deltamath.com/favicon.ico">
+</head>
+<body style="background:#020617;color:#e2e8f0;font-family:system-ui,sans-serif;display:flex;align-items:center;justify-content:center;height:100vh;margin:0;">
+  <script>
+    (function() {
+      var p = window.location.pathname || '';
+      var segs = p.split('/').filter(Boolean);
+      var last = (segs[segs.length - 1] || '').toLowerCase();
+      var baseDir = p.slice(0, p.lastIndexOf('/') + 1);
+      if (last === 'students') {
+        try {
+          localStorage.setItem('deltamath_role', 'student');
+          localStorage.setItem('deltamath_remember', 'true');
+        } catch (_) {}
+        window.location.replace('../portal.html?mode=student_games');
+        return;
+      }
+      if (last === 'deltamath') {
+        window.location.replace(baseDir || './');
+        return;
+      }
+      window.location.replace('./');
+    })();
+  </script>
+</body>
+</html>

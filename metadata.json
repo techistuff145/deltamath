@@ -1,0 +1,10 @@
+{
+  "name": "QuantumX",
+  "description": "QuantumX Web Portal with Geometry Dash Webport, Unblocked Games, Movies, YouTube No-Cookie, and Roblox 1-Click Login.",
+  "permissions": [],
+  "capabilities": [],
+  "requestFramePermissions": [],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}

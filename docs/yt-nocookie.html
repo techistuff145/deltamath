@@ -1,0 +1,355 @@
+<!doctype html>
+<html lang="en" class="h-full bg-slate-950 text-slate-100">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>YouTube No-Cookie Player</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+</head>
+<body class="min-h-full bg-slate-950 text-slate-100 flex flex-col">
+  <header class="sticky top-0 z-20 bg-slate-900/95 backdrop-blur border-b border-slate-800 px-4 py-3">
+    <div class="max-w-6xl mx-auto flex flex-col md:flex-row md:items-center gap-3">
+      <div class="flex items-center justify-between gap-3 shrink-0">
+        <div class="flex items-center gap-2.5">
+          <div class="w-9 h-9 rounded-xl bg-rose-600/20 border border-rose-500/40 flex items-center justify-center text-rose-400">
+            <i class="fa-brands fa-youtube text-lg"></i>
+          </div>
+          <div>
+            <div class="text-sm font-black text-white leading-tight flex items-center gap-2">
+              <span>YouTube No-Cookie</span>
+              <span class="text-[10px] font-bold uppercase tracking-wider px-2 py-0.5 rounded bg-emerald-500/15 text-emerald-300 border border-emerald-500/30">No Sign-In</span>
+            </div>
+            <div class="text-[11px] text-slate-400">Streams via youtube-nocookie.com privacy embed</div>
+          </div>
+        </div>
+      </div>
+
+      <form onsubmit="handleYtSearch(event)" class="flex-1 flex items-center gap-2">
+        <div class="relative flex-1">
+          <i class="fa-solid fa-magnifying-glass absolute left-3.5 top-3 text-slate-400 text-xs"></i>
+          <input id="ytSearchInput" type="text" placeholder="Search YouTube or paste a youtube.com / youtu.be / nocookie URL..." class="w-full bg-slate-950 border border-slate-800 focus:border-rose-500 rounded-xl py-2 pl-9 pr-3 text-xs sm:text-sm text-white placeholder-slate-500 focus:outline-none">
+        </div>
+        <button type="submit" class="px-4 py-2 rounded-xl bg-rose-600 hover:bg-rose-500 text-white text-xs font-bold transition whitespace-nowrap">
+          Search / Load
+        </button>
+      </form>
+    </div>
+
+    <div class="max-w-6xl mx-auto flex items-center gap-1.5 overflow-x-auto pt-2.5 text-[11px] font-semibold">
+      <button type="button" onclick="quickSearch('lofi hip hop beats')" class="px-3 py-1 rounded-lg bg-slate-950 hover:bg-slate-800 border border-slate-800 text-slate-300 whitespace-nowrap">Lofi Beats</button>
+      <button type="button" onclick="quickSearch('geometry dash showcase')" class="px-3 py-1 rounded-lg bg-slate-950 hover:bg-slate-800 border border-slate-800 text-slate-300 whitespace-nowrap">Geometry Dash</button>
+      <button type="button" onclick="quickSearch('south park clips')" class="px-3 py-1 rounded-lg bg-slate-950 hover:bg-slate-800 border border-slate-800 text-slate-300 whitespace-nowrap">South Park</button>
+      <button type="button" onclick="quickSearch('movie trailers 2025')" class="px-3 py-1 rounded-lg bg-slate-950 hover:bg-slate-800 border border-slate-800 text-slate-300 whitespace-nowrap">Movie Trailers</button>
+      <button type="button" onclick="quickSearch('gaming highlights')" class="px-3 py-1 rounded-lg bg-slate-950 hover:bg-slate-800 border border-slate-800 text-slate-300 whitespace-nowrap">Gaming</button>
+      <button type="button" onclick="quickSearch('funny animations')" class="px-3 py-1 rounded-lg bg-slate-950 hover:bg-slate-800 border border-slate-800 text-slate-300 whitespace-nowrap">Animations</button>
+    </div>
+  </header>
+
+  <main class="max-w-6xl w-full mx-auto p-4 sm:p-6 space-y-6 flex-1">
+    <section class="bg-slate-900 border border-slate-800 rounded-2xl overflow-hidden shadow-2xl">
+      <div class="aspect-video w-full bg-black">
+        <iframe
+          id="ytPlayerFrame"
+          src=""
+          title="YouTube No-Cookie Privacy Player"
+          referrerpolicy="strict-origin-when-cross-origin"
+          allow="autoplay; encrypted-media; picture-in-picture; fullscreen"
+          allowfullscreen
+          class="w-full h-full border-0"
+        ></iframe>
+      </div>
+      <div class="p-4 flex flex-wrap items-center justify-between gap-3 border-t border-slate-800">
+        <div class="min-w-0">
+          <h1 id="ytNowTitle" class="text-sm sm:text-base font-bold text-white truncate">Loading player...</h1>
+          <div id="ytNowMeta" class="text-xs text-slate-400 truncate mt-0.5">youtube-nocookie.com privacy-enhanced player</div>
+        </div>
+        <div class="flex items-center gap-2 shrink-0">
+          <button type="button" onclick="copyEmbedLink()" id="ytCopyBtn" class="px-3 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-200 text-xs font-semibold border border-slate-700 transition">
+            Copy No-Cookie Link
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <section class="space-y-3">
+      <div class="flex items-center justify-between">
+        <h2 id="ytResultsHeading" class="text-sm font-bold text-slate-200">Videos</h2>
+        <span id="ytResultsStatus" class="text-xs text-slate-400"></span>
+      </div>
+      <div id="ytResultsGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4"></div>
+    </section>
+  </main>
+
+  <script>
+    var STATIC_MODE = true;
+    var _qs = new URLSearchParams(window.location.search);
+    var _urlV = STATIC_MODE ? (_qs.get('v') || '') : '';
+    var _urlQ = STATIC_MODE ? (_qs.get('q') || '') : '';
+    var INITIAL_VIDEO_ID = "jfKfPfyJRdk";
+    var INITIAL_QUERY = "";
+    var HAS_RAW_V = false;
+    var activeVideoId = INITIAL_VIDEO_ID;
+
+    var STATIC_PRESET_VIDEOS = [
+      { id: 'jfKfPfyJRdk', title: 'lofi hip hop radio - beats to relax/study to', channel: 'Lofi Girl', duration: 'LIVE', thumbnail: 'https://i.ytimg.com/vi/jfKfPfyJRdk/hqdefault.jpg' },
+      { id: '4xDzrJKXOOY', title: 'synthwave radio - chill synth / retro beats', channel: 'Lofi Girl', duration: 'LIVE', thumbnail: 'https://i.ytimg.com/vi/4xDzrJKXOOY/hqdefault.jpg' },
+      { id: 'SzINZZ6iqxY', title: 'The Beekeeper - Official Trailer', channel: 'MGM', duration: '2:25', thumbnail: 'https://i.ytimg.com/vi/SzINZZ6iqxY/hqdefault.jpg' },
+      { id: 'LEjhY15eCx0', title: 'Inside Out 2 - Official Trailer', channel: 'Pixar', duration: '2:22', thumbnail: 'https://i.ytimg.com/vi/LEjhY15eCx0/hqdefault.jpg' },
+      { id: '73_1biulkYk', title: 'Deadpool & Wolverine - Official Trailer', channel: 'Marvel Entertainment', duration: '2:39', thumbnail: 'https://i.ytimg.com/vi/73_1biulkYk/hqdefault.jpg' },
+      { id: 'hDZ7y8RP5HE', title: 'Moana 2 - Official Trailer', channel: 'Walt Disney Animation', duration: '2:27', thumbnail: 'https://i.ytimg.com/vi/hDZ7y8RP5HE/hqdefault.jpg' },
+      { id: 'x0Yi8a8gV7I', title: 'Geometry Dash 2.2 - Official Sneak Peek & Showcase', channel: 'RobTopGames', duration: '4:10', thumbnail: 'https://i.ytimg.com/vi/x0Yi8a8gV7I/hqdefault.jpg' },
+      { id: 'q-RBA0xoaWU', title: 'The Magnificent Seven - Official Trailer', channel: 'Sony Pictures', duration: '2:28', thumbnail: 'https://i.ytimg.com/vi/q-RBA0xoaWU/hqdefault.jpg' },
+      { id: 'xOz-T3NPtLA', title: 'Alien: Romulus - Official Trailer', channel: '20th Century Studios', duration: '2:18', thumbnail: 'https://i.ytimg.com/vi/xOz-T3NPtLA/hqdefault.jpg' }
+    ];
+
+    function getPortalSid() {
+      try {
+        if (window.parent && window.parent !== window && typeof window.parent.__getPortalSid === 'function') {
+          return window.parent.__getPortalSid() || '';
+        }
+      } catch (_) {}
+      return '';
+    }
+
+    function reportYtActivity(kind, action, target, detail) {
+      if (STATIC_MODE) return;
+      var headers = { 'Content-Type': 'application/json' };
+      var sid = getPortalSid();
+      if (sid) headers['X-Session-Id'] = sid;
+      fetch('/api/activity', {
+        method: 'POST',
+        headers: headers,
+        body: JSON.stringify({ kind: kind, action: action, target: target, detail: detail || '' })
+      }).catch(function() {});
+    }
+
+    function extractVideoIdClient(raw) {
+      var s = String(raw || '').trim();
+      if (!s) return null;
+      if (/^[A-Za-z0-9_-]{11}$/.test(s)) return s;
+      try {
+        var u = new URL(s.indexOf('http') === 0 ? s : 'https://' + s);
+        var h = u.hostname.toLowerCase().replace(/^www[.]/, '');
+        if (h === 'youtu.be') {
+          var p = u.pathname.split('/').filter(Boolean)[0] || '';
+          if (/^[A-Za-z0-9_-]{11}$/.test(p)) return p;
+        }
+        if (h === 'youtube.com' || h === 'm.youtube.com' || h === 'music.youtube.com' || h === 'youtube-nocookie.com') {
+          var v = u.searchParams.get('v') || '';
+          if (/^[A-Za-z0-9_-]{11}$/.test(v)) return v;
+          var segs = u.pathname.split('/').filter(Boolean);
+          if (segs.length >= 2 && (segs[0] === 'embed' || segs[0] === 'shorts' || segs[0] === 'live' || segs[0] === 'v') && /^[A-Za-z0-9_-]{11}$/.test(segs[1])) {
+            return segs[1];
+          }
+        }
+      } catch (_) {}
+      return null;
+    }
+
+    if (STATIC_MODE) {
+      var parsedV = extractVideoIdClient(_urlV);
+      if (parsedV) {
+        INITIAL_VIDEO_ID = parsedV;
+        HAS_RAW_V = true;
+      }
+      if (_urlQ) INITIAL_QUERY = _urlQ.slice(0, 120);
+      activeVideoId = INITIAL_VIDEO_ID;
+    }
+
+    function playNoCookieVideo(id, title, channel, skipLog) {
+      if (!id) return;
+      activeVideoId = id;
+      var frame = document.getElementById('ytPlayerFrame');
+      var titleEl = document.getElementById('ytNowTitle');
+      var metaEl = document.getElementById('ytNowMeta');
+      if (frame) {
+        frame.src = 'https://www.youtube-nocookie.com/embed/' + encodeURIComponent(id) + '?autoplay=1&rel=0';
+      }
+      if (titleEl) titleEl.textContent = title || ('YouTube Video (' + id + ')');
+      if (metaEl) metaEl.textContent = (channel ? channel + ' · ' : '') + 'youtube-nocookie.com/embed/' + id;
+      if (!skipLog) {
+        reportYtActivity('movie', 'Watched YouTube No-Cookie', title || id, 'youtube-nocookie.com/embed/' + id);
+      }
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function copyEmbedLink() {
+      var url = 'https://www.youtube-nocookie.com/embed/' + encodeURIComponent(activeVideoId);
+      var btn = document.getElementById('ytCopyBtn');
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(url).then(function() {
+          if (btn) {
+            btn.textContent = 'Copied!';
+            setTimeout(function() { btn.textContent = 'Copy No-Cookie Link'; }, 1500);
+          }
+        }).catch(function() {});
+      }
+    }
+
+    function renderResults(items) {
+      var grid = document.getElementById('ytResultsGrid');
+      if (!grid) return;
+      grid.innerHTML = '';
+      if (!items || !items.length) {
+        var empty = document.createElement('div');
+        empty.className = 'col-span-full bg-slate-900 border border-slate-800 rounded-xl p-6 text-center text-xs text-slate-400';
+        empty.textContent = 'No videos found. Try another search or paste a YouTube URL.';
+        grid.appendChild(empty);
+        return;
+      }
+      items.forEach(function(item) {
+        var card = document.createElement('button');
+        card.type = 'button';
+        card.className = 'text-left bg-slate-900 border border-slate-800 hover:border-rose-500/60 rounded-2xl overflow-hidden transition flex flex-col group';
+        card.onclick = function() {
+          playNoCookieVideo(item.id, item.title, item.channel, false);
+        };
+
+        var thumbWrap = document.createElement('div');
+        thumbWrap.className = 'relative aspect-video w-full bg-slate-950 overflow-hidden';
+        var img = document.createElement('img');
+        img.src = item.thumbnail;
+        img.alt = item.title || 'Video thumbnail';
+        img.loading = 'lazy';
+        img.referrerPolicy = 'no-referrer';
+        img.className = 'w-full h-full object-cover group-hover:scale-105 transition';
+        thumbWrap.appendChild(img);
+
+        if (item.duration) {
+          var durBadge = document.createElement('span');
+          durBadge.className = 'absolute bottom-2 right-2 px-1.5 py-0.5 rounded bg-black/80 text-white text-[10px] font-mono font-bold';
+          durBadge.textContent = item.duration;
+          thumbWrap.appendChild(durBadge);
+        }
+
+        var body = document.createElement('div');
+        body.className = 'p-3.5 space-y-1 flex-1 flex flex-col justify-between';
+        var t = document.createElement('div');
+        t.className = 'text-xs sm:text-sm font-bold text-white line-clamp-2 group-hover:text-rose-300 transition';
+        t.textContent = item.title || 'Untitled Video';
+        var meta = document.createElement('div');
+        meta.className = 'text-[11px] text-slate-400 truncate';
+        var parts = [];
+        if (item.channel) parts.push(item.channel);
+        if (item.views) parts.push(item.views);
+        if (item.published) parts.push(item.published);
+        meta.textContent = parts.join(' · ');
+
+        body.appendChild(t);
+        body.appendChild(meta);
+        card.appendChild(thumbWrap);
+        card.appendChild(body);
+        grid.appendChild(card);
+      });
+    }
+
+    async function staticPublicSearch(query) {
+      var qLower = String(query || '').toLowerCase();
+      var pipedMirrors = [
+        'https://pipedapi.kavin.rocks/search?filter=videos&q=' + encodeURIComponent(query),
+        'https://pipedapi.adminforge.de/search?filter=videos&q=' + encodeURIComponent(query)
+      ];
+      for (var i = 0; i < pipedMirrors.length; i++) {
+        try {
+          var res = await fetch(pipedMirrors[i], { signal: AbortSignal.timeout(4500) });
+          if (!res.ok) continue;
+          var json = await res.json();
+          var arr = Array.isArray(json.items) ? json.items : [];
+          var mapped = arr.map(function(it) {
+            var vid = extractVideoIdClient(it.url || '');
+            if (!vid && it.url && it.url.indexOf('/watch?v=') !== -1) {
+              vid = it.url.split('/watch?v=')[1].slice(0, 11);
+            }
+            if (!vid || !/^[A-Za-z0-9_-]{11}$/.test(vid)) return null;
+            return {
+              id: vid,
+              title: it.title || 'YouTube Video',
+              channel: it.uploaderName || '',
+              duration: '',
+              views: '',
+              published: it.uploadedDate || '',
+              thumbnail: 'https://i.ytimg.com/vi/' + vid + '/hqdefault.jpg'
+            };
+          }).filter(Boolean);
+          if (mapped.length > 0) return mapped.slice(0, 18);
+        } catch (_) {}
+      }
+      var filtered = STATIC_PRESET_VIDEOS.filter(function(v) {
+        return !qLower || v.title.toLowerCase().indexOf(qLower) !== -1 || v.channel.toLowerCase().indexOf(qLower) !== -1;
+      });
+      return filtered.length ? filtered : STATIC_PRESET_VIDEOS;
+    }
+
+    async function runSearch(query, autoPlayFirst) {
+      var status = document.getElementById('ytResultsStatus');
+      var heading = document.getElementById('ytResultsHeading');
+      if (status) status.textContent = 'Searching...';
+      if (heading) heading.textContent = query ? ('Results for "' + query + '"') : 'Recommended Videos';
+      try {
+        var results = [];
+        var directId = null;
+        if (STATIC_MODE) {
+          directId = extractVideoIdClient(query);
+          if (directId) {
+            results = [{
+              id: directId,
+              title: 'YouTube Video (' + directId + ')',
+              channel: 'Direct No-Cookie Embed',
+              duration: '',
+              thumbnail: 'https://i.ytimg.com/vi/' + directId + '/hqdefault.jpg'
+            }];
+          } else {
+            results = await staticPublicSearch(query);
+          }
+        } else {
+          var headers = {};
+          var sid = getPortalSid();
+          if (sid) headers['X-Session-Id'] = sid;
+          var res = await fetch('/api/yt/search?q=' + encodeURIComponent(query || ''), { headers: headers });
+          var data = await res.json();
+          results = Array.isArray(data.results) ? data.results : [];
+          directId = data.directId || null;
+        }
+        if (directId) {
+          playNoCookieVideo(directId, 'YouTube Video (' + directId + ')', 'Direct No-Cookie Embed', true);
+        } else if (autoPlayFirst && results.length > 0) {
+          playNoCookieVideo(results[0].id, results[0].title, results[0].channel, false);
+        }
+        renderResults(results);
+        if (status) status.textContent = results.length + ' videos';
+      } catch (e) {
+        if (status) status.textContent = 'Search unavailable';
+      }
+    }
+
+    function handleYtSearch(e) {
+      e.preventDefault();
+      var input = document.getElementById('ytSearchInput');
+      var val = input ? input.value.trim() : '';
+      if (!val) return;
+      var directId = extractVideoIdClient(val);
+      if (directId) {
+        playNoCookieVideo(directId, 'YouTube Video (' + directId + ')', 'Direct No-Cookie Embed', false);
+        return;
+      }
+      runSearch(val, false);
+    }
+
+    function quickSearch(q) {
+      var input = document.getElementById('ytSearchInput');
+      if (input) input.value = q;
+      runSearch(q, false);
+    }
+
+    if (INITIAL_QUERY) {
+      var inp = document.getElementById('ytSearchInput');
+      if (inp) inp.value = INITIAL_QUERY;
+      runSearch(INITIAL_QUERY, !HAS_RAW_V);
+    } else {
+      playNoCookieVideo(INITIAL_VIDEO_ID, 'lofi hip hop radio · No-Cookie Stream', 'Lofi Girl', true);
+      runSearch('lofi hip hop beats', false);
+    }
+  </script>
+</body>
+</html>
